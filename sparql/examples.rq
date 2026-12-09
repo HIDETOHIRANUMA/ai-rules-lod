@@ -1,0 +1,58 @@
+# AIルール台帳 — SPARQL の例
+# data/calls.ttl と vocab/airl.ttl を読みこんだ SPARQL の処理系（Apache Jena の arq、rdflib など）で動きます。
+# 例4 は Wikidata の SPARQL エンドポイントに問い合わせる SERVICE を使います。
+
+PREFIX airl:    <https://hidetohiranuma.github.io/ai-rules-lod/vocab#>
+PREFIX schema:  <https://schema.org/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX wdt:     <http://www.wikidata.org/prop/direct/>
+
+# ---- 例1：区分ごとの件数
+SELECT ?notation ?label (COUNT(?call) AS ?n) WHERE {
+  ?call a airl:OpenCall ; airl:aiPolicy ?lv .
+  ?lv skos:notation ?notation ; skos:prefLabel ?label .
+  FILTER(lang(?label) = "ja")
+} GROUP BY ?notation ?label ORDER BY ?notation
+
+# ---- 例2：文章の生成AIを（申告つきでも）使ってよい公募を、締切の早い順に
+SELECT ?name ?deadline ?notation ?quote WHERE {
+  ?call a airl:OpenCall ; schema:name ?name ; airl:aiPolicy ?lv ; airl:aiScope ?scope .
+  ?lv skos:notation ?notation .
+  FILTER(?notation IN ("L4", "L5", "L6"))
+  FILTER(?scope IN (airl:scope-text, airl:scope-all))
+  OPTIONAL { ?call airl:entryDeadline ?deadline }
+  OPTIONAL { ?call airl:policyQuote ?quote }
+} ORDER BY ?deadline
+
+# ---- 例3：AIの定めはないが「本人の創作」を求める公募（解釈が分かれやすいもの）
+SELECT ?name ?pq ?source WHERE {
+  ?call a airl:OpenCall ; schema:name ?name ; airl:aiPolicy airl:LN ;
+        airl:personalCreationClause true ; airl:personalCreationQuote ?pq ; dcterms:source ?source .
+}
+
+# ---- 例4：主催者が Wikidata で何であるか（自治体・企業・団体）と区分を並べる
+SELECT ?orgName ?typeLabel ?notation WHERE {
+  ?call a airl:OpenCall ; schema:organizer ?org ; airl:aiPolicy/skos:notation ?notation .
+  ?org schema:name ?orgName ; owl:sameAs ?wd .
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P31 ?type .
+    ?type rdfs:label ?typeLabel . FILTER(lang(?typeLabel) = "ja")
+  }
+}
+
+# ---- 例5：定めの変化（毎月の確かめ直しで区分が変わったもの）
+SELECT ?name ?changedOn ?from ?to WHERE {
+  ?c a airl:PolicyChange ; airl:call ?call ; airl:changedOn ?changedOn ;
+     airl:fromPolicy/skos:notation ?from ; airl:toPolicy/skos:notation ?to .
+  ?call schema:name ?name .
+} ORDER BY DESC(?changedOn)
+
+# ---- 例6：確認から90日を過ぎた記録（確かめ直しの順番を決める）
+SELECT ?name ?checked WHERE {
+  ?call a airl:OpenCall ; schema:name ?name ; airl:checkedOn ?checked .
+  FILTER(?checked < "2026-09-10"^^xsd:date)
+} ORDER BY ?checked

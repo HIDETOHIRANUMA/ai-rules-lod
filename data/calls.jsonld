@@ -1,0 +1,1977 @@
+{
+ "@context": {
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "void": "http://rdfs.org/ns/void#",
+  "schema": "https://schema.org/",
+  "freq": "http://purl.org/cld/freq/",
+  "wd": "http://www.wikidata.org/entity/",
+  "airl": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#"
+ },
+ "@graph": [
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset",
+   "@type": [
+    "dcat:Dataset",
+    "void:Dataset"
+   ],
+   "dcterms:title": [
+    {
+     "@value": "AIルール台帳 — 公募・コンテストの生成AIの定め",
+     "@language": "ja"
+    },
+    {
+     "@value": "AI Rules Ledger — generative-AI rules of Japanese open calls",
+     "@language": "en"
+    }
+   ],
+   "dcterms:description": [
+    {
+     "@value": "日本の公募・コンテスト・賞の要項にある生成AIの定めを、要項の原文・出典URL・確認日つきで8つの区分に整理したデータ。主催者と賞は Wikidata につなぎ、毎月確かめ直して定めの変化も記録する。",
+     "@language": "ja"
+    },
+    {
+     "@value": "What the rules of Japanese open calls, contests and awards say about generative AI, sorted into eight levels, with a verbatim quote, source URL and check date for each. Organizers and awards are linked to Wikidata; the ledger is re-checked monthly and policy changes are recorded.",
+     "@language": "en"
+    }
+   ],
+   "dcat:keyword": [
+    {
+     "@value": "生成AI",
+     "@language": "ja"
+    },
+    {
+     "@value": "公募",
+     "@language": "ja"
+    },
+    {
+     "@value": "コンテスト",
+     "@language": "ja"
+    },
+    {
+     "@value": "応募要項",
+     "@language": "ja"
+    },
+    {
+     "@value": "generative AI",
+     "@language": "en"
+    },
+    {
+     "@value": "open call",
+     "@language": "en"
+    },
+    {
+     "@value": "contest rules",
+     "@language": "en"
+    }
+   ],
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcterms:creator": {
+    "@value": "AIルール台帳 編集",
+    "@language": "ja"
+   },
+   "dcterms:issued": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "dcterms:modified": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "dcat:version": {
+    "@value": "0.1"
+   },
+   "dcterms:accrualPeriodicity": {
+    "@id": "http://purl.org/cld/freq/monthly"
+   },
+   "dcterms:language": {
+    "@id": "http://id.loc.gov/vocabulary/iso639-1/ja"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab"
+   },
+   "dcat:landingPage": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/"
+   },
+   "void:vocabulary": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab"
+   },
+   "void:entities": {
+    "@value": "24",
+    "@type": "xsd:integer"
+   },
+   "dcat:distribution": [
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl"
+    },
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld"
+    },
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv"
+    }
+   ],
+   "void:dataDump": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl",
+   "@type": "dcat:Distribution",
+   "dcterms:title": {
+    "@value": "Turtle"
+   },
+   "dcat:downloadURL": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl"
+   },
+   "dcat:mediaType": {
+    "@id": "https://www.iana.org/assignments/media-types/text/turtle"
+   },
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld",
+   "@type": "dcat:Distribution",
+   "dcterms:title": {
+    "@value": "JSON-LD"
+   },
+   "dcat:downloadURL": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld"
+   },
+   "dcat:mediaType": {
+    "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+   },
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv",
+   "@type": "dcat:Distribution",
+   "dcterms:title": {
+    "@value": "CSV"
+   },
+   "dcat:downloadURL": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv"
+   },
+   "dcat:mediaType": {
+    "@id": "https://www.iana.org/assignments/media-types/text/csv"
+   },
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c001",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "伊藤園 お～いお茶新俳句大賞 第38回",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "伊藤園 お～いお茶新俳句大賞 第38回",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c001"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#itoen"
+   },
+   "schema:url": {
+    "@id": "https://itoen-shinhaiku.jp/requirements/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-02-28",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-shortverse"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIについての定めはない。本人の創作と、本人による記入・入力を求めている。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "true",
+    "@type": "xsd:boolean"
+   },
+   "airl:personalCreationQuote": {
+    "@value": "応募作品は本人が創作した未発表のものに限ります。必ずご本人がご記入・ご入力ください。",
+    "@language": "ja"
+   },
+   "dcterms:source": {
+    "@id": "https://itoen-shinhaiku.jp/requirements/"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "dcterms:isPartOf": {
+    "@id": "http://www.wikidata.org/entity/Q97206184"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c002",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "StellaJean 第4回コンテスト「贈り物・ギフト」（小説・シナリオ）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "StellaJean 第4回コンテスト「贈り物・ギフト」（小説・シナリオ）",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c002"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#booklive"
+   },
+   "schema:url": {
+    "@id": "https://stellajean.jp/novels/contests/10"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": [
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-novel"
+    },
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-script"
+    }
+   ],
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L4"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIを使った場合は、応募規約に従って利用状況に応じた所定のタグを付ける。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "応募作品の作成にあたり生成AIその他これに類する技術を利用した場合には、応募規約に従い、利用状況に応じた所定のタグを設定してください",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://koubo.jp/contest/419860"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-listing"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c003",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "Caita 2026年12月 月例賞",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "Caita 2026年12月 月例賞",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c003"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#caita"
+   },
+   "schema:url": {
+    "@id": "https://caita.ai/award/2026-december-monthly"
+   },
+   "airl:entryDeadline": {
+    "@value": "2026-12-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-novel"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+   },
+   "airl:policySummary": {
+    "@value": "賞の要項とガイドラインに生成AIについての定めはない（サイト自身がAIの執筆支援機能を提供している）。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://caita.ai/award/2026-december-monthly"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c004",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "Caita 冬の季節賞「雪の思い出」",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "Caita 冬の季節賞「雪の思い出」",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c004"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#caita"
+   },
+   "schema:url": {
+    "@id": "https://caita.ai/award/2026-winter-december"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-02-28",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-novel"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+   },
+   "airl:policySummary": {
+    "@value": "賞の要項とガイドラインに生成AIについての定めはない。月例賞に応募した作品でも応募できる。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://caita.ai/award/2026-winter-december"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c005",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "LODチャレンジ2026",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "LODチャレンジ2026",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c005"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#lodc"
+   },
+   "schema:url": {
+    "@id": "https://2026.lodc.jp/entry.html"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-05",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-data"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+   },
+   "airl:policySummary": {
+    "@value": "応募要項に生成AIについての定めはない（2025年の受賞作には、生成AIを使ってデータを作った作品もある）。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://2026.lodc.jp/entry.html"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c006",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "川柳かふぇ「贈りもの川柳」",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "川柳かふぇ「贈りもの川柳」",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c006"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#brooks"
+   },
+   "schema:url": {
+    "@id": "https://www.brooks.co.jp/senryucafe/contest/view/259"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-02-28",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-shortverse"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIについての定めはない。投稿者本人のオリジナルで未発表の作品に限る。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "true",
+    "@type": "xsd:boolean"
+   },
+   "airl:personalCreationQuote": {
+    "@value": "投稿者本人のオリジナルで未発表作品に限ります。",
+    "@language": "ja"
+   },
+   "dcterms:source": {
+    "@id": "https://www.brooks.co.jp/senryucafe/contest/view/259"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c007",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "登龍モヴ 2027（シードステージのピッチ）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "登龍モヴ 2027（シードステージのピッチ）",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c007"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kokuyo"
+   },
+   "schema:url": {
+    "@id": "https://www.shibuyamov.com/news/toryumov-entry-2027.html"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-26",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-business"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+   },
+   "airl:policySummary": {
+    "@value": "募集要項に生成AIについての定めはない。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.shibuyamov.com/news/toryumov-entry-2027.html"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c008",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "2027年度「情報通信の安心安全な利用のための標語」",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "2027年度「情報通信の安心安全な利用のための標語」",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c008"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#anshin-anzen"
+   },
+   "schema:url": {
+    "@id": "https://www.fmmc.or.jp/hyogo/oubo_kojin.html"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-02-28",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-shortverse"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L0"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-text"
+   },
+   "airl:policySummary": {
+    "@value": "AIやツールを使って作った標語は応募できない。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "AIやツールを利用して作成した標語は応募できません",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.fmmc.or.jp/hyogo/detail.html"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c009",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "ドーミー公式キャラクター募集",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "ドーミー公式キャラクター募集",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c009"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kyoritsu"
+   },
+   "schema:url": {
+    "@id": "https://dormy-ac.com/news/detail_611/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-12",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-illustration"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L0"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "画像生成AIもテキスト生成AIも、使って作った作品は応募できない（完全禁止）。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "画像生成AIやテキスト生成AI等の技術を使用して作成された作品でのご応募は不可（完全禁止）といたします。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "true",
+    "@type": "xsd:boolean"
+   },
+   "airl:personalCreationQuote": {
+    "@value": "ご自身のアイデアおよび手描画・グラフィックソフト等により自作された完全なオリジナル作品に限ります",
+    "@language": "ja"
+   },
+   "dcterms:source": {
+    "@id": "https://dormy-ac.com/news/detail_611/"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c010",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "近世日本の教育遺産群 ロゴマークコンテスト",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "近世日本の教育遺産群 ロゴマークコンテスト",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c010"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kyoiku-isan"
+   },
+   "schema:url": {
+    "@id": "https://www.city.mito.lg.jp/page/134937.html"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-logo"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-image"
+   },
+   "airl:policySummary": {
+    "@value": "画像生成AIは使えない。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "未発表でオリジナルのものに限ります（画像生成ＡＩ使用不可）。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://koubo.jp/contest/391383"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-listing"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "schema:location": {
+    "@id": "http://www.wikidata.org/entity/Q204249"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c011",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "クレヨンハウス創立50周年記念 絵本大賞",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "クレヨンハウス創立50周年記念 絵本大賞",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c011"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#crayonhouse"
+   },
+   "schema:url": {
+    "@id": "https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-03-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-picturebook"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L0"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "文にも絵にも、生成AIはどんな形でも使えない。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "文と絵の制作に、生成AIのいかなる使用も不可。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c012",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "「白銀の城」イラストコンテスト",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "「白銀の城」イラストコンテスト",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c012"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#elementa-games"
+   },
+   "schema:url": {
+    "@id": "https://koubo.jp/contest/419399"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-illustration"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "AIが自動生成した画像や文章を、一部でも使った作品は選考の対象外。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "AIによって自動生成された画像およびテキストを全部もしくは一部に用いた作品。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://koubo.jp/contest/419399"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-listing"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "rdfs:comment": {
+    "@value": "引用は「選考の対象外となる作品」の一つとして挙げられた文",
+    "@language": "ja"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c013",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "木下大サーカス 2027 ポスターデザインコンテスト",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "木下大サーカス 2027 ポスターデザインコンテスト",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c013"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kinoshita-circus"
+   },
+   "schema:url": {
+    "@id": "https://kinoshita-circus.co.jp/htmls/news/news-poster-2027.htm"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-05-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-poster"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L3"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-image"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIで作った画像・イラストを作品の主要な部分には使えない。最終的な可否と範囲は、受付の前に主催者が改めて示す。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "生成AIによって生成された画像・イラスト等を作品の主要な構成要素として使用することは認めません",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://kinoshita-circus.co.jp/htmls/news/news-poster-2027.htm"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-08",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c014",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "第133回 文學界新人賞",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "第133回 文學界新人賞",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c014"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#bunshun"
+   },
+   "schema:url": {
+    "@id": "https://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-09-30",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-novel"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L4"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-text"
+   },
+   "airl:policySummary": {
+    "@value": "執筆にAIを使った場合は、どう使ったかを略歴の欄に書く。著作権の侵害にあたる使い方は禁止。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "執筆にAIを利用した場合には、いかなる用途に用いたかを『略歴』欄に明記すること。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-08",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c015",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "第75回 朝日広告賞〈一般公募〉",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "第75回 朝日広告賞〈一般公募〉",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c015"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#asahi"
+   },
+   "schema:url": {
+    "@id": "https://www.asahi-aaa.com/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-03-01",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-poster"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L5"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIなどのツールの使用に制限や報告の義務はない（ツールの利用規約と第三者の権利は守る）。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "制限はありません。使用するツールの利用規約を遵守し、第三者の権利や肖像権、その他一切の権利を侵害しないようご注意ください。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.asahi-aaa.com/faq.html"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c016",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "第63回神宮式年遷宮 マーク・標語・キャラクター募集",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "第63回神宮式年遷宮 マーク・標語・キャラクター募集",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c016"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#jinjahoncho"
+   },
+   "schema:url": {
+    "@id": "https://sengu63.info/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-02-28",
+    "@type": "xsd:date"
+   },
+   "airl:field": [
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-logo"
+    },
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-shortverse"
+    },
+    {
+     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-illustration"
+    }
+   ],
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIが出力した作品は応募できない。応募のときに「生成AIにより出力されたものではありません」に印を付ける。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "生成AIにより出力された作品は応募できません",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://sengu63.info/"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-04",
+    "@type": "xsd:date"
+   },
+   "schema:about": {
+    "@id": "http://www.wikidata.org/entity/Q3959472"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c017",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "神奈川県弁護士会 公式マスコットキャラクター募集",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "神奈川県弁護士会 公式マスコットキャラクター募集",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c017"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kanaben"
+   },
+   "schema:url": {
+    "@id": "https://www.kanaben.or.jp/aform/post-93.html"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-17",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-illustration"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIなどを使って作った作品は応募できない。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "生成AI等を使用して作成された作品は応募できません",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.kanaben.or.jp/aform/post-93.html"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-03",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c018",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "ISESAKI MEISEN DESIGN AWARD 2026（伊勢崎銘仙デザインアワード）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "ISESAKI MEISEN DESIGN AWARD 2026（伊勢崎銘仙デザインアワード）",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c018"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#isesaki-kanko"
+   },
+   "schema:url": {
+    "@id": "https://isesakimeisen-award.com/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2026-12-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-design"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L2"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "アイデア出しなど、創作の過程の一部で生成AIを使うことは認める。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "アイデア出し等の創作プロセスの一部における生成AIの利用は認めます",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://isesakimeisen-award.com/"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-11-27",
+    "@type": "xsd:date"
+   },
+   "schema:location": {
+    "@id": "http://www.wikidata.org/entity/Q328596"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c019",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "第1回 CHRISTIANアートコンテスト 2026",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "第1回 CHRISTIANアートコンテスト 2026",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c019"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#christian-4koma"
+   },
+   "schema:url": {
+    "@id": "https://christian-art-contest-2026.sjd65zzvwg.chatgpt.site/"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-illustration"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L5"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIを使った作品も応募できる。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "生成AIを活用した作品も応募可能",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://kobonabi.com/christianartcontest-1st-2026-2027/"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-listing"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-11-28",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c020",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "カクヨムコンテスト12【短編】",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "カクヨムコンテスト12【短編】",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c020"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kadokawa"
+   },
+   "schema:url": {
+    "@id": "https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-02-01",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-novel"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L4"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-text"
+   },
+   "airl:policySummary": {
+    "@value": "AIを使った作品も応募できる。使い方に応じて3種類のタグのどれかを付ける。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "「AI本文利用」「AI本文一部利用」「AI補助利用」",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-11-30",
+    "@type": "xsd:date"
+   },
+   "rdfs:comment": {
+    "@value": "引用は要項にあるタグの名前",
+    "@language": "ja"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c021",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "第19回 大分アジア彫刻展 ポスターデザイン募集",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "第19回 大分アジア彫刻展 ポスターデザイン募集",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c021"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#oita-pref"
+   },
+   "schema:url": {
+    "@id": "https://www.pref.oita.jp/soshiki/10310/19thposter.html"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-07",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-poster"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-image"
+   },
+   "airl:policySummary": {
+    "@value": "生成AIで作った画像・イラスト・デザインなどを、一部でも使った作品は応募できない。採用後でも取り消しの定めがある。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "画像生成 AI 等の生成 AI を用いて作成した画像、イラスト、デザイン等を作品の全部又は一部に使用した作品は応募できません。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://www.pref.oita.jp/soshiki/10310/19thposter.html"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-01",
+    "@type": "xsd:date"
+   },
+   "schema:location": {
+    "@id": "http://www.wikidata.org/entity/Q850366"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c022",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "Flick AI Film Festival",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "Flick AI Film Festival",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c022"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#flick"
+   },
+   "schema:url": {
+    "@id": "https://flick.art/festival"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-15",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-video"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L6"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-video"
+   },
+   "airl:policySummary": {
+    "@value": "生成・アニメーション・編集・音・VFX のどれかで、AIが実質的な役割を果たしている映像が対象。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://flick.art/festival"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-11-30",
+    "@type": "xsd:date"
+   },
+   "rdfs:comment": {
+    "@value": "締切は太平洋時間 1/15 23:59。原文は英語のため引用の欄は空けた",
+    "@language": "ja"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c023",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "ショートオーディオドラマ脚本コンテスト",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "ショートオーディオドラマ脚本コンテスト",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c023"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#hosou-sakka"
+   },
+   "schema:url": {
+    "@id": "https://otobank.co.jp/audiodrama2026"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-13",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-script"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L2"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-text"
+   },
+   "airl:policySummary": {
+    "@value": "AIはアイデアの壁打ちや構成の相談までにとどめ、出力をそのまま作品にしない。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "AI の使用は、いわゆるアイデアの壁打ち（整理や構成の補助）や、プロットの構造相談までに留めましょう",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://otobank.co.jp/audiodrama2026"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-11-30",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c024",
+   "@type": [
+    "airl:OpenCall",
+    "schema:Event"
+   ],
+   "schema:name": {
+    "@value": "はじめての個展 #1 ── 光（Xibit360）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "はじめての個展 #1 ── 光（Xibit360）",
+    "@language": "ja"
+   },
+   "schema:identifier": {
+    "@value": "c024"
+   },
+   "schema:organizer": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#xibit360"
+   },
+   "schema:url": {
+    "@id": "https://koubo.jp/contest/417022"
+   },
+   "airl:entryDeadline": {
+    "@value": "2027-01-31",
+    "@type": "xsd:date"
+   },
+   "airl:field": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-illustration"
+   },
+   "airl:aiPolicy": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-all"
+   },
+   "airl:policySummary": {
+    "@value": "AIで生成した作品は応募できない。写真・3D・デジタルの加工を道具として使うのはよい。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "AI で生成した作品は応募できません。制作の道具としての写真・3D・デジタルの加工は問題ありません。",
+    "@language": "ja"
+   },
+   "airl:personalCreationClause": {
+    "@value": "false",
+    "@type": "xsd:boolean"
+   },
+   "dcterms:source": {
+    "@id": "https://koubo.jp/contest/417022"
+   },
+   "airl:sourceType": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-listing"
+   },
+   "airl:checkedOn": {
+    "@value": "2026-12-09",
+    "@type": "xsd:date"
+   },
+   "void:inDataset": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#itoen",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "伊藤園",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "伊藤園",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q3079325"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#booklive",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "BookLive（StellaJean）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "BookLive（StellaJean）",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q11192592"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#caita",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "カイタ株式会社（Caita）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "カイタ株式会社（Caita）",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#lodc",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "LODチャレンジ実行委員会",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "LODチャレンジ実行委員会",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#brooks",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "ブルックス",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "ブルックス",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kokuyo",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "コクヨ（MOV）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "コクヨ（MOV）",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q11301924"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#anshin-anzen",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "情報通信における安心安全推進協議会",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "情報通信における安心安全推進協議会",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kyoritsu",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "共立メンテナンス",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "共立メンテナンス",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q24698699"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kyoiku-isan",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "教育遺産世界遺産登録推進協議会",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "教育遺産世界遺産登録推進協議会",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#crayonhouse",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "クレヨンハウス",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "クレヨンハウス",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q11299633"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#elementa-games",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "ELEMENTA GAMES／pixiv",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "ELEMENTA GAMES／pixiv",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kinoshita-circus",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "木下サーカス",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "木下サーカス",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q11518013"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#bunshun",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "文藝春秋",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "文藝春秋",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q906927"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#asahi",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "朝日新聞社",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "朝日新聞社",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#jinjahoncho",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "神社本庁 伊勢神宮式年遷宮広報事業推進本部",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "神社本庁 伊勢神宮式年遷宮広報事業推進本部",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q908077"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kanaben",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "神奈川県弁護士会",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "神奈川県弁護士会",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#isesaki-kanko",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "伊勢崎市観光物産協会",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "伊勢崎市観光物産協会",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#christian-4koma",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "クリスチャン4コマはがきプロジェクト",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "クリスチャン4コマはがきプロジェクト",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#kadokawa",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "KADOKAWA（カクヨム）",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "KADOKAWA（カクヨム）",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q17224985"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#oita-pref",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "大分県",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "大分県",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q133924"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#flick",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "Flick",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "Flick",
+    "@language": "ja"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#hosou-sakka",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "日本放送作家協会・オトバンク",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "日本放送作家協会・オトバンク",
+    "@language": "ja"
+   },
+   "owl:sameAs": {
+    "@id": "http://www.wikidata.org/entity/Q97376206"
+   }
+  },
+  {
+   "@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#xibit360",
+   "@type": "schema:Organization",
+   "schema:name": {
+    "@value": "Xibit360",
+    "@language": "ja"
+   },
+   "rdfs:label": {
+    "@value": "Xibit360",
+    "@language": "ja"
+   }
+  }
+ ]
+}

@@ -1,0 +1,675 @@
+# AIルール台帳 v0.1（2026-12-09）
+# https://hidetohiranuma.github.io/ai-rules-lod/
+# License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+# このファイルは build.py が src/calls.csv から作ります。直すときは src/ を直してください。
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix schema: <https://schema.org/> .
+@prefix freq: <http://purl.org/cld/freq/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix airl: <https://hidetohiranuma.github.io/ai-rules-lod/vocab#> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/#dataset>
+    a dcat:Dataset ;
+    a void:Dataset ;
+    dcterms:title "AIルール台帳 — 公募・コンテストの生成AIの定め"@ja ;
+    dcterms:title "AI Rules Ledger — generative-AI rules of Japanese open calls"@en ;
+    dcterms:description "日本の公募・コンテスト・賞の要項にある生成AIの定めを、要項の原文・出典URL・確認日つきで8つの区分に整理したデータ。主催者と賞は Wikidata につなぎ、毎月確かめ直して定めの変化も記録する。"@ja ;
+    dcterms:description "What the rules of Japanese open calls, contests and awards say about generative AI, sorted into eight levels, with a verbatim quote, source URL and check date for each. Organizers and awards are linked to Wikidata; the ledger is re-checked monthly and policy changes are recorded."@en ;
+    dcat:keyword "生成AI"@ja ;
+    dcat:keyword "公募"@ja ;
+    dcat:keyword "コンテスト"@ja ;
+    dcat:keyword "応募要項"@ja ;
+    dcat:keyword "generative AI"@en ;
+    dcat:keyword "open call"@en ;
+    dcat:keyword "contest rules"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "AIルール台帳 編集"@ja ;
+    dcterms:issued "2026-12-09"^^xsd:date ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcat:version "0.1" ;
+    dcterms:accrualPeriodicity freq:monthly ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ja> ;
+    dcterms:conformsTo <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    dcat:landingPage <https://hidetohiranuma.github.io/ai-rules-lod/> ;
+    void:vocabulary <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    void:entities "24"^^xsd:integer ;
+    dcat:distribution <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl> ;
+    void:dataDump <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl> ;
+    dcat:distribution <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld> ;
+    dcat:distribution <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl>
+    a dcat:Distribution ;
+    dcterms:title "Turtle" ;
+    dcat:downloadURL <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld>
+    a dcat:Distribution ;
+    dcterms:title "JSON-LD" ;
+    dcat:downloadURL <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/ld+json> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv>
+    a dcat:Distribution ;
+    dcterms:title "CSV" ;
+    dcat:downloadURL <https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c001>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "伊藤園 お～いお茶新俳句大賞 第38回"@ja ;
+    rdfs:label "伊藤園 お～いお茶新俳句大賞 第38回"@ja ;
+    schema:identifier "c001" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#itoen> ;
+    schema:url <https://itoen-shinhaiku.jp/requirements/> ;
+    airl:entryDeadline "2027-02-28"^^xsd:date ;
+    airl:field airl:field-shortverse ;
+    airl:aiPolicy airl:LN ;
+    airl:policySummary "生成AIについての定めはない。本人の創作と、本人による記入・入力を求めている。"@ja ;
+    airl:personalCreationClause "true"^^xsd:boolean ;
+    airl:personalCreationQuote "応募作品は本人が創作した未発表のものに限ります。必ずご本人がご記入・ご入力ください。"@ja ;
+    dcterms:source <https://itoen-shinhaiku.jp/requirements/> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    dcterms:isPartOf wd:Q97206184 ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c002>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "StellaJean 第4回コンテスト「贈り物・ギフト」（小説・シナリオ）"@ja ;
+    rdfs:label "StellaJean 第4回コンテスト「贈り物・ギフト」（小説・シナリオ）"@ja ;
+    schema:identifier "c002" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#booklive> ;
+    schema:url <https://stellajean.jp/novels/contests/10> ;
+    airl:entryDeadline "2027-01-31"^^xsd:date ;
+    airl:field airl:field-novel ;
+    airl:field airl:field-script ;
+    airl:aiPolicy airl:L4 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "生成AIを使った場合は、応募規約に従って利用状況に応じた所定のタグを付ける。"@ja ;
+    airl:policyQuote "応募作品の作成にあたり生成AIその他これに類する技術を利用した場合には、応募規約に従い、利用状況に応じた所定のタグを設定してください"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://koubo.jp/contest/419860> ;
+    airl:sourceType airl:source-listing ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c003>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "Caita 2026年12月 月例賞"@ja ;
+    rdfs:label "Caita 2026年12月 月例賞"@ja ;
+    schema:identifier "c003" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#caita> ;
+    schema:url <https://caita.ai/award/2026-december-monthly> ;
+    airl:entryDeadline "2026-12-31"^^xsd:date ;
+    airl:field airl:field-novel ;
+    airl:aiPolicy airl:LN ;
+    airl:policySummary "賞の要項とガイドラインに生成AIについての定めはない（サイト自身がAIの執筆支援機能を提供している）。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://caita.ai/award/2026-december-monthly> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c004>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "Caita 冬の季節賞「雪の思い出」"@ja ;
+    rdfs:label "Caita 冬の季節賞「雪の思い出」"@ja ;
+    schema:identifier "c004" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#caita> ;
+    schema:url <https://caita.ai/award/2026-winter-december> ;
+    airl:entryDeadline "2027-02-28"^^xsd:date ;
+    airl:field airl:field-novel ;
+    airl:aiPolicy airl:LN ;
+    airl:policySummary "賞の要項とガイドラインに生成AIについての定めはない。月例賞に応募した作品でも応募できる。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://caita.ai/award/2026-winter-december> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c005>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "LODチャレンジ2026"@ja ;
+    rdfs:label "LODチャレンジ2026"@ja ;
+    schema:identifier "c005" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#lodc> ;
+    schema:url <https://2026.lodc.jp/entry.html> ;
+    airl:entryDeadline "2027-01-05"^^xsd:date ;
+    airl:field airl:field-data ;
+    airl:aiPolicy airl:LN ;
+    airl:policySummary "応募要項に生成AIについての定めはない（2025年の受賞作には、生成AIを使ってデータを作った作品もある）。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://2026.lodc.jp/entry.html> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c006>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "川柳かふぇ「贈りもの川柳」"@ja ;
+    rdfs:label "川柳かふぇ「贈りもの川柳」"@ja ;
+    schema:identifier "c006" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#brooks> ;
+    schema:url <https://www.brooks.co.jp/senryucafe/contest/view/259> ;
+    airl:entryDeadline "2027-02-28"^^xsd:date ;
+    airl:field airl:field-shortverse ;
+    airl:aiPolicy airl:LN ;
+    airl:policySummary "生成AIについての定めはない。投稿者本人のオリジナルで未発表の作品に限る。"@ja ;
+    airl:personalCreationClause "true"^^xsd:boolean ;
+    airl:personalCreationQuote "投稿者本人のオリジナルで未発表作品に限ります。"@ja ;
+    dcterms:source <https://www.brooks.co.jp/senryucafe/contest/view/259> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c007>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "登龍モヴ 2027（シードステージのピッチ）"@ja ;
+    rdfs:label "登龍モヴ 2027（シードステージのピッチ）"@ja ;
+    schema:identifier "c007" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#kokuyo> ;
+    schema:url <https://www.shibuyamov.com/news/toryumov-entry-2027.html> ;
+    airl:entryDeadline "2027-01-26"^^xsd:date ;
+    airl:field airl:field-business ;
+    airl:aiPolicy airl:LN ;
+    airl:policySummary "募集要項に生成AIについての定めはない。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.shibuyamov.com/news/toryumov-entry-2027.html> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c008>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "2027年度「情報通信の安心安全な利用のための標語」"@ja ;
+    rdfs:label "2027年度「情報通信の安心安全な利用のための標語」"@ja ;
+    schema:identifier "c008" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#anshin-anzen> ;
+    schema:url <https://www.fmmc.or.jp/hyogo/oubo_kojin.html> ;
+    airl:entryDeadline "2027-02-28"^^xsd:date ;
+    airl:field airl:field-shortverse ;
+    airl:aiPolicy airl:L0 ;
+    airl:aiScope airl:scope-text ;
+    airl:policySummary "AIやツールを使って作った標語は応募できない。"@ja ;
+    airl:policyQuote "AIやツールを利用して作成した標語は応募できません"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.fmmc.or.jp/hyogo/detail.html> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c009>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "ドーミー公式キャラクター募集"@ja ;
+    rdfs:label "ドーミー公式キャラクター募集"@ja ;
+    schema:identifier "c009" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#kyoritsu> ;
+    schema:url <https://dormy-ac.com/news/detail_611/> ;
+    airl:entryDeadline "2027-01-12"^^xsd:date ;
+    airl:field airl:field-illustration ;
+    airl:aiPolicy airl:L0 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "画像生成AIもテキスト生成AIも、使って作った作品は応募できない（完全禁止）。"@ja ;
+    airl:policyQuote "画像生成AIやテキスト生成AI等の技術を使用して作成された作品でのご応募は不可（完全禁止）といたします。"@ja ;
+    airl:personalCreationClause "true"^^xsd:boolean ;
+    airl:personalCreationQuote "ご自身のアイデアおよび手描画・グラフィックソフト等により自作された完全なオリジナル作品に限ります"@ja ;
+    dcterms:source <https://dormy-ac.com/news/detail_611/> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c010>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "近世日本の教育遺産群 ロゴマークコンテスト"@ja ;
+    rdfs:label "近世日本の教育遺産群 ロゴマークコンテスト"@ja ;
+    schema:identifier "c010" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#kyoiku-isan> ;
+    schema:url <https://www.city.mito.lg.jp/page/134937.html> ;
+    airl:entryDeadline "2027-01-31"^^xsd:date ;
+    airl:field airl:field-logo ;
+    airl:aiPolicy airl:L1 ;
+    airl:aiScope airl:scope-image ;
+    airl:policySummary "画像生成AIは使えない。"@ja ;
+    airl:policyQuote "未発表でオリジナルのものに限ります（画像生成ＡＩ使用不可）。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://koubo.jp/contest/391383> ;
+    airl:sourceType airl:source-listing ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    schema:location wd:Q204249 ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c011>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "クレヨンハウス創立50周年記念 絵本大賞"@ja ;
+    rdfs:label "クレヨンハウス創立50周年記念 絵本大賞"@ja ;
+    schema:identifier "c011" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#crayonhouse> ;
+    schema:url <https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/> ;
+    airl:entryDeadline "2027-03-31"^^xsd:date ;
+    airl:field airl:field-picturebook ;
+    airl:aiPolicy airl:L0 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "文にも絵にも、生成AIはどんな形でも使えない。"@ja ;
+    airl:policyQuote "文と絵の制作に、生成AIのいかなる使用も不可。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c012>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "「白銀の城」イラストコンテスト"@ja ;
+    rdfs:label "「白銀の城」イラストコンテスト"@ja ;
+    schema:identifier "c012" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#elementa-games> ;
+    schema:url <https://koubo.jp/contest/419399> ;
+    airl:entryDeadline "2027-01-31"^^xsd:date ;
+    airl:field airl:field-illustration ;
+    airl:aiPolicy airl:L1 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "AIが自動生成した画像や文章を、一部でも使った作品は選考の対象外。"@ja ;
+    airl:policyQuote "AIによって自動生成された画像およびテキストを全部もしくは一部に用いた作品。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://koubo.jp/contest/419399> ;
+    airl:sourceType airl:source-listing ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    rdfs:comment "引用は「選考の対象外となる作品」の一つとして挙げられた文"@ja ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c013>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "木下大サーカス 2027 ポスターデザインコンテスト"@ja ;
+    rdfs:label "木下大サーカス 2027 ポスターデザインコンテスト"@ja ;
+    schema:identifier "c013" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#kinoshita-circus> ;
+    schema:url <https://kinoshita-circus.co.jp/htmls/news/news-poster-2027.htm> ;
+    airl:entryDeadline "2027-05-31"^^xsd:date ;
+    airl:field airl:field-poster ;
+    airl:aiPolicy airl:L3 ;
+    airl:aiScope airl:scope-image ;
+    airl:policySummary "生成AIで作った画像・イラストを作品の主要な部分には使えない。最終的な可否と範囲は、受付の前に主催者が改めて示す。"@ja ;
+    airl:policyQuote "生成AIによって生成された画像・イラスト等を作品の主要な構成要素として使用することは認めません"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://kinoshita-circus.co.jp/htmls/news/news-poster-2027.htm> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-08"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c014>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "第133回 文學界新人賞"@ja ;
+    rdfs:label "第133回 文學界新人賞"@ja ;
+    schema:identifier "c014" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#bunshun> ;
+    schema:url <https://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm> ;
+    airl:entryDeadline "2027-09-30"^^xsd:date ;
+    airl:field airl:field-novel ;
+    airl:aiPolicy airl:L4 ;
+    airl:aiScope airl:scope-text ;
+    airl:policySummary "執筆にAIを使った場合は、どう使ったかを略歴の欄に書く。著作権の侵害にあたる使い方は禁止。"@ja ;
+    airl:policyQuote "執筆にAIを利用した場合には、いかなる用途に用いたかを『略歴』欄に明記すること。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-08"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c015>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "第75回 朝日広告賞〈一般公募〉"@ja ;
+    rdfs:label "第75回 朝日広告賞〈一般公募〉"@ja ;
+    schema:identifier "c015" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#asahi> ;
+    schema:url <https://www.asahi-aaa.com/> ;
+    airl:entryDeadline "2027-03-01"^^xsd:date ;
+    airl:field airl:field-poster ;
+    airl:aiPolicy airl:L5 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "生成AIなどのツールの使用に制限や報告の義務はない（ツールの利用規約と第三者の権利は守る）。"@ja ;
+    airl:policyQuote "制限はありません。使用するツールの利用規約を遵守し、第三者の権利や肖像権、その他一切の権利を侵害しないようご注意ください。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.asahi-aaa.com/faq.html> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c016>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "第63回神宮式年遷宮 マーク・標語・キャラクター募集"@ja ;
+    rdfs:label "第63回神宮式年遷宮 マーク・標語・キャラクター募集"@ja ;
+    schema:identifier "c016" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#jinjahoncho> ;
+    schema:url <https://sengu63.info/> ;
+    airl:entryDeadline "2027-02-28"^^xsd:date ;
+    airl:field airl:field-logo ;
+    airl:field airl:field-shortverse ;
+    airl:field airl:field-illustration ;
+    airl:aiPolicy airl:L1 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "生成AIが出力した作品は応募できない。応募のときに「生成AIにより出力されたものではありません」に印を付ける。"@ja ;
+    airl:policyQuote "生成AIにより出力された作品は応募できません"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://sengu63.info/> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-04"^^xsd:date ;
+    schema:about wd:Q3959472 ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c017>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "神奈川県弁護士会 公式マスコットキャラクター募集"@ja ;
+    rdfs:label "神奈川県弁護士会 公式マスコットキャラクター募集"@ja ;
+    schema:identifier "c017" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#kanaben> ;
+    schema:url <https://www.kanaben.or.jp/aform/post-93.html> ;
+    airl:entryDeadline "2027-01-17"^^xsd:date ;
+    airl:field airl:field-illustration ;
+    airl:aiPolicy airl:L1 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "生成AIなどを使って作った作品は応募できない。"@ja ;
+    airl:policyQuote "生成AI等を使用して作成された作品は応募できません"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.kanaben.or.jp/aform/post-93.html> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-03"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c018>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "ISESAKI MEISEN DESIGN AWARD 2026（伊勢崎銘仙デザインアワード）"@ja ;
+    rdfs:label "ISESAKI MEISEN DESIGN AWARD 2026（伊勢崎銘仙デザインアワード）"@ja ;
+    schema:identifier "c018" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#isesaki-kanko> ;
+    schema:url <https://isesakimeisen-award.com/> ;
+    airl:entryDeadline "2026-12-31"^^xsd:date ;
+    airl:field airl:field-design ;
+    airl:aiPolicy airl:L2 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "アイデア出しなど、創作の過程の一部で生成AIを使うことは認める。"@ja ;
+    airl:policyQuote "アイデア出し等の創作プロセスの一部における生成AIの利用は認めます"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://isesakimeisen-award.com/> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-11-27"^^xsd:date ;
+    schema:location wd:Q328596 ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c019>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "第1回 CHRISTIANアートコンテスト 2026"@ja ;
+    rdfs:label "第1回 CHRISTIANアートコンテスト 2026"@ja ;
+    schema:identifier "c019" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#christian-4koma> ;
+    schema:url <https://christian-art-contest-2026.sjd65zzvwg.chatgpt.site/> ;
+    airl:entryDeadline "2027-01-31"^^xsd:date ;
+    airl:field airl:field-illustration ;
+    airl:aiPolicy airl:L5 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "生成AIを使った作品も応募できる。"@ja ;
+    airl:policyQuote "生成AIを活用した作品も応募可能"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://kobonabi.com/christianartcontest-1st-2026-2027/> ;
+    airl:sourceType airl:source-listing ;
+    airl:checkedOn "2026-11-28"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c020>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "カクヨムコンテスト12【短編】"@ja ;
+    rdfs:label "カクヨムコンテスト12【短編】"@ja ;
+    schema:identifier "c020" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#kadokawa> ;
+    schema:url <https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail> ;
+    airl:entryDeadline "2027-02-01"^^xsd:date ;
+    airl:field airl:field-novel ;
+    airl:aiPolicy airl:L4 ;
+    airl:aiScope airl:scope-text ;
+    airl:policySummary "AIを使った作品も応募できる。使い方に応じて3種類のタグのどれかを付ける。"@ja ;
+    airl:policyQuote "「AI本文利用」「AI本文一部利用」「AI補助利用」"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-11-30"^^xsd:date ;
+    rdfs:comment "引用は要項にあるタグの名前"@ja ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c021>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "第19回 大分アジア彫刻展 ポスターデザイン募集"@ja ;
+    rdfs:label "第19回 大分アジア彫刻展 ポスターデザイン募集"@ja ;
+    schema:identifier "c021" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#oita-pref> ;
+    schema:url <https://www.pref.oita.jp/soshiki/10310/19thposter.html> ;
+    airl:entryDeadline "2027-01-07"^^xsd:date ;
+    airl:field airl:field-poster ;
+    airl:aiPolicy airl:L1 ;
+    airl:aiScope airl:scope-image ;
+    airl:policySummary "生成AIで作った画像・イラスト・デザインなどを、一部でも使った作品は応募できない。採用後でも取り消しの定めがある。"@ja ;
+    airl:policyQuote "画像生成 AI 等の生成 AI を用いて作成した画像、イラスト、デザイン等を作品の全部又は一部に使用した作品は応募できません。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://www.pref.oita.jp/soshiki/10310/19thposter.html> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-12-01"^^xsd:date ;
+    schema:location wd:Q850366 ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c022>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "Flick AI Film Festival"@ja ;
+    rdfs:label "Flick AI Film Festival"@ja ;
+    schema:identifier "c022" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#flick> ;
+    schema:url <https://flick.art/festival> ;
+    airl:entryDeadline "2027-01-15"^^xsd:date ;
+    airl:field airl:field-video ;
+    airl:aiPolicy airl:L6 ;
+    airl:aiScope airl:scope-video ;
+    airl:policySummary "生成・アニメーション・編集・音・VFX のどれかで、AIが実質的な役割を果たしている映像が対象。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://flick.art/festival> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-11-30"^^xsd:date ;
+    rdfs:comment "締切は太平洋時間 1/15 23:59。原文は英語のため引用の欄は空けた"@ja ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c023>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "ショートオーディオドラマ脚本コンテスト"@ja ;
+    rdfs:label "ショートオーディオドラマ脚本コンテスト"@ja ;
+    schema:identifier "c023" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#hosou-sakka> ;
+    schema:url <https://otobank.co.jp/audiodrama2026> ;
+    airl:entryDeadline "2027-01-13"^^xsd:date ;
+    airl:field airl:field-script ;
+    airl:aiPolicy airl:L2 ;
+    airl:aiScope airl:scope-text ;
+    airl:policySummary "AIはアイデアの壁打ちや構成の相談までにとどめ、出力をそのまま作品にしない。"@ja ;
+    airl:policyQuote "AI の使用は、いわゆるアイデアの壁打ち（整理や構成の補助）や、プロットの構造相談までに留めましょう"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://otobank.co.jp/audiodrama2026> ;
+    airl:sourceType airl:source-official ;
+    airl:checkedOn "2026-11-30"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/call/c024>
+    a airl:OpenCall ;
+    a schema:Event ;
+    schema:name "はじめての個展 #1 ── 光（Xibit360）"@ja ;
+    rdfs:label "はじめての個展 #1 ── 光（Xibit360）"@ja ;
+    schema:identifier "c024" ;
+    schema:organizer <https://hidetohiranuma.github.io/ai-rules-lod/org#xibit360> ;
+    schema:url <https://koubo.jp/contest/417022> ;
+    airl:entryDeadline "2027-01-31"^^xsd:date ;
+    airl:field airl:field-illustration ;
+    airl:aiPolicy airl:L1 ;
+    airl:aiScope airl:scope-all ;
+    airl:policySummary "AIで生成した作品は応募できない。写真・3D・デジタルの加工を道具として使うのはよい。"@ja ;
+    airl:policyQuote "AI で生成した作品は応募できません。制作の道具としての写真・3D・デジタルの加工は問題ありません。"@ja ;
+    airl:personalCreationClause "false"^^xsd:boolean ;
+    dcterms:source <https://koubo.jp/contest/417022> ;
+    airl:sourceType airl:source-listing ;
+    airl:checkedOn "2026-12-09"^^xsd:date ;
+    void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#itoen>
+    a schema:Organization ;
+    schema:name "伊藤園"@ja ;
+    rdfs:label "伊藤園"@ja ;
+    owl:sameAs wd:Q3079325 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#booklive>
+    a schema:Organization ;
+    schema:name "BookLive（StellaJean）"@ja ;
+    rdfs:label "BookLive（StellaJean）"@ja ;
+    owl:sameAs wd:Q11192592 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#caita>
+    a schema:Organization ;
+    schema:name "カイタ株式会社（Caita）"@ja ;
+    rdfs:label "カイタ株式会社（Caita）"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#lodc>
+    a schema:Organization ;
+    schema:name "LODチャレンジ実行委員会"@ja ;
+    rdfs:label "LODチャレンジ実行委員会"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#brooks>
+    a schema:Organization ;
+    schema:name "ブルックス"@ja ;
+    rdfs:label "ブルックス"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#kokuyo>
+    a schema:Organization ;
+    schema:name "コクヨ（MOV）"@ja ;
+    rdfs:label "コクヨ（MOV）"@ja ;
+    owl:sameAs wd:Q11301924 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#anshin-anzen>
+    a schema:Organization ;
+    schema:name "情報通信における安心安全推進協議会"@ja ;
+    rdfs:label "情報通信における安心安全推進協議会"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#kyoritsu>
+    a schema:Organization ;
+    schema:name "共立メンテナンス"@ja ;
+    rdfs:label "共立メンテナンス"@ja ;
+    owl:sameAs wd:Q24698699 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#kyoiku-isan>
+    a schema:Organization ;
+    schema:name "教育遺産世界遺産登録推進協議会"@ja ;
+    rdfs:label "教育遺産世界遺産登録推進協議会"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#crayonhouse>
+    a schema:Organization ;
+    schema:name "クレヨンハウス"@ja ;
+    rdfs:label "クレヨンハウス"@ja ;
+    owl:sameAs wd:Q11299633 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#elementa-games>
+    a schema:Organization ;
+    schema:name "ELEMENTA GAMES／pixiv"@ja ;
+    rdfs:label "ELEMENTA GAMES／pixiv"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#kinoshita-circus>
+    a schema:Organization ;
+    schema:name "木下サーカス"@ja ;
+    rdfs:label "木下サーカス"@ja ;
+    owl:sameAs wd:Q11518013 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#bunshun>
+    a schema:Organization ;
+    schema:name "文藝春秋"@ja ;
+    rdfs:label "文藝春秋"@ja ;
+    owl:sameAs wd:Q906927 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#asahi>
+    a schema:Organization ;
+    schema:name "朝日新聞社"@ja ;
+    rdfs:label "朝日新聞社"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#jinjahoncho>
+    a schema:Organization ;
+    schema:name "神社本庁 伊勢神宮式年遷宮広報事業推進本部"@ja ;
+    rdfs:label "神社本庁 伊勢神宮式年遷宮広報事業推進本部"@ja ;
+    owl:sameAs wd:Q908077 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#kanaben>
+    a schema:Organization ;
+    schema:name "神奈川県弁護士会"@ja ;
+    rdfs:label "神奈川県弁護士会"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#isesaki-kanko>
+    a schema:Organization ;
+    schema:name "伊勢崎市観光物産協会"@ja ;
+    rdfs:label "伊勢崎市観光物産協会"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#christian-4koma>
+    a schema:Organization ;
+    schema:name "クリスチャン4コマはがきプロジェクト"@ja ;
+    rdfs:label "クリスチャン4コマはがきプロジェクト"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#kadokawa>
+    a schema:Organization ;
+    schema:name "KADOKAWA（カクヨム）"@ja ;
+    rdfs:label "KADOKAWA（カクヨム）"@ja ;
+    owl:sameAs wd:Q17224985 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#oita-pref>
+    a schema:Organization ;
+    schema:name "大分県"@ja ;
+    rdfs:label "大分県"@ja ;
+    owl:sameAs wd:Q133924 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#flick>
+    a schema:Organization ;
+    schema:name "Flick"@ja ;
+    rdfs:label "Flick"@ja .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#hosou-sakka>
+    a schema:Organization ;
+    schema:name "日本放送作家協会・オトバンク"@ja ;
+    rdfs:label "日本放送作家協会・オトバンク"@ja ;
+    owl:sameAs wd:Q97376206 .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/org#xibit360>
+    a schema:Organization ;
+    schema:name "Xibit360"@ja ;
+    rdfs:label "Xibit360"@ja .

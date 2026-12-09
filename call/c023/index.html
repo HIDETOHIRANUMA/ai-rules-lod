@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ショートオーディオドラマ脚本コンテスト｜AIルール台帳</title>
+<meta name="description" content="ショートオーディオドラマ脚本コンテスト の生成AIの定め：補助のみ可。AIはアイデアの壁打ちや構成の相談までにとどめ、出力をそのまま作品にしない。">
+<link rel="alternate" type="text/turtle" href="../../data/calls.ttl">
+<link rel="alternate" type="application/ld+json" href="../../data/calls.jsonld">
+<style>
+:root{--bg:#f7f5f0;--paper:#fffdf8;--ink:#1d1b16;--muted:#5d5a52;--line:#d9d4c7;--accent:#1f4e79;--chip:#ece8de;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--paper:#1e1c17;--ink:#ece8de;--muted:#a8a395;--line:#3a3730;--accent:#8cb8e6;--chip:#2a2822;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15140f;--paper:#1e1c17;--ink:#ece8de;--muted:#a8a395;--line:#3a3730;--accent:#8cb8e6;--chip:#2a2822;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;font-feature-settings:"palt"}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:.2em 0 .1em;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:20px;margin:2.2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.lead{font-size:17px;max-width:44em}
+.meta{color:var(--muted);font-size:13px}
+.badge{display:inline-block;color:#fff;border-radius:4px;padding:1px 8px;font-size:12.5px;font-weight:700;white-space:nowrap;vertical-align:middle}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;min-width:0}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.legend div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{color:#fff;border-color:transparent}
+input[type=search],select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+.list{display:grid;gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--lv,#999);border-radius:8px;padding:14px 16px;min-width:0}
+.card h3{margin:.15em 0 .2em;font-size:17px;line-height:1.45}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card .row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+blockquote{margin:.6em 0;padding:.4em .9em;border-left:3px solid var(--line);color:var(--ink);font-size:14px;background:var(--chip);border-radius:0 6px 6px 0}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:.2em}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.files a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.files b{display:block;color:var(--accent)}
+dl.props{display:grid;grid-template-columns:minmax(7em,max-content) 1fr;gap:6px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+dl.props dt{color:var(--muted);font-size:13px}
+dl.props dd{margin:0;min-width:0;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:520px){dl.props{grid-template-columns:1fr}dl.props dt{margin-top:6px}}
+</style>
+<script type="application/ld+json">{"@context": {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "owl": "http://www.w3.org/2002/07/owl#", "xsd": "http://www.w3.org/2001/XMLSchema#", "skos": "http://www.w3.org/2004/02/skos/core#", "dcterms": "http://purl.org/dc/terms/", "dcat": "http://www.w3.org/ns/dcat#", "void": "http://rdfs.org/ns/void#", "schema": "https://schema.org/", "freq": "http://purl.org/cld/freq/", "wd": "http://www.wikidata.org/entity/", "airl": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#"}, "@graph": [{"@id": "https://hidetohiranuma.github.io/ai-rules-lod/call/c023", "@type": ["airl:OpenCall", "schema:Event"], "schema:name": {"@value": "ショートオーディオドラマ脚本コンテスト", "@language": "ja"}, "rdfs:label": {"@value": "ショートオーディオドラマ脚本コンテスト", "@language": "ja"}, "schema:identifier": {"@value": "c023"}, "schema:organizer": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#hosou-sakka"}, "schema:url": {"@id": "https://otobank.co.jp/audiodrama2026"}, "airl:entryDeadline": {"@value": "2027-01-13", "@type": "xsd:date"}, "airl:field": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-script"}, "airl:aiPolicy": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L2"}, "airl:aiScope": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-text"}, "airl:policySummary": {"@value": "AIはアイデアの壁打ちや構成の相談までにとどめ、出力をそのまま作品にしない。", "@language": "ja"}, "airl:policyQuote": {"@value": "AI の使用は、いわゆるアイデアの壁打ち（整理や構成の補助）や、プロットの構造相談までに留めましょう", "@language": "ja"}, "airl:personalCreationClause": {"@value": "false", "@type": "xsd:boolean"}, "dcterms:source": {"@id": "https://otobank.co.jp/audiodrama2026"}, "airl:sourceType": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"}, "airl:checkedOn": {"@value": "2026-11-30", "@type": "xsd:date"}, "void:inDataset": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"}}, {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/org#hosou-sakka", "@type": "schema:Organization", "schema:name": {"@value": "日本放送作家協会・オトバンク", "@language": "ja"}, "rdfs:label": {"@value": "日本放送作家協会・オトバンク", "@language": "ja"}, "owl:sameAs": {"@id": "http://www.wikidata.org/entity/Q97376206"}}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker"><a href="../../">AIルール台帳</a> ・ c023</p>
+<h1 style="font-size:clamp(24px,4vw,34px)">ショートオーディオドラマ脚本コンテスト</h1>
+<p><span class="badge" style="background:#b54708">L2 補助のみ可</span></p>
+<blockquote>「AI の使用は、いわゆるアイデアの壁打ち（整理や構成の補助）や、プロットの構造相談までに留めましょう」<cite>日本放送作家協会・オトバンクの要項より（2026-11-30 確認）</cite></blockquote>
+<dl class="props"><dt>IRI</dt><dd><code>https://hidetohiranuma.github.io/ai-rules-lod/call/c023</code></dd><dt>主催者</dt><dd><a href="../../org/#hosou-sakka">日本放送作家協会・オトバンク</a> ・ <a href="https://www.wikidata.org/wiki/Q97376206">wd:Q97376206</a></dd><dt>締切</dt><dd>2027-01-13</dd><dt>分野</dt><dd>脚本</dd><dt>生成AIの区分</dt><dd><span class="badge" style="background:#b54708">L2 補助のみ可</span> <span class="meta">アイデア出しや構成の相談など、創作の補助としてだけ使ってよい。</span></dd><dt>定めの対象</dt><dd>文章</dd><dt>要約</dt><dd>AIはアイデアの壁打ちや構成の相談までにとどめ、出力をそのまま作品にしない。</dd><dt>本人の創作の定め</dt><dd>なし</dd><dt>公式のページ</dt><dd><a href="https://otobank.co.jp/audiodrama2026">https://otobank.co.jp/audiodrama2026</a></dd><dt>出典</dt><dd><a href="https://otobank.co.jp/audiodrama2026">https://otobank.co.jp/audiodrama2026</a>（主催者の公式ページ）</dd><dt>確認日</dt><dd>2026-11-30</dd></dl>
+<p class="meta">このページのデータ：<a href="../../data/calls.ttl">Turtle</a>・<a href="../../data/calls.jsonld">JSON-LD</a>（この1件の JSON-LD はページの中にも入っています）</p>
+
+<footer>
+<p>AIルール台帳 v0.1（2026-12-09 更新）・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。引用した要項の文は、各主催者の要項からの短い引用です。応募の前には、かならず各公募の公式の要項を確かめてください。</p>
+<p><a href="../../">一覧</a> ・ <a href="../../vocab/">語彙</a> ・ <a href="../../org/">主催者</a> ・ <a href="../../data/calls.ttl">Turtle</a> ・ <a href="../../data/calls.jsonld">JSON-LD</a> ・ <a href="../../data/calls.csv">CSV</a> ・ <a href="../../sparql/examples.rq">SPARQL の例</a></p>
+</footer>
+</div>
+</body>
+</html>

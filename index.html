@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AIルール台帳</title>
+<meta name="description" content="日本の公募・コンテストの生成AIの定めを、原文・出典・確認日つきで8区分に整理したオープンデータ（LOD）。">
+<link rel="alternate" type="text/turtle" href="data/calls.ttl">
+<link rel="alternate" type="application/ld+json" href="data/calls.jsonld">
+<style>
+:root{--bg:#f7f5f0;--paper:#fffdf8;--ink:#1d1b16;--muted:#5d5a52;--line:#d9d4c7;--accent:#1f4e79;--chip:#ece8de;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--paper:#1e1c17;--ink:#ece8de;--muted:#a8a395;--line:#3a3730;--accent:#8cb8e6;--chip:#2a2822;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15140f;--paper:#1e1c17;--ink:#ece8de;--muted:#a8a395;--line:#3a3730;--accent:#8cb8e6;--chip:#2a2822;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;font-feature-settings:"palt"}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:.2em 0 .1em;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:20px;margin:2.2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.lead{font-size:17px;max-width:44em}
+.meta{color:var(--muted);font-size:13px}
+.badge{display:inline-block;color:#fff;border-radius:4px;padding:1px 8px;font-size:12.5px;font-weight:700;white-space:nowrap;vertical-align:middle}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;min-width:0}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.legend div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{color:#fff;border-color:transparent}
+input[type=search],select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+.list{display:grid;gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--lv,#999);border-radius:8px;padding:14px 16px;min-width:0}
+.card h3{margin:.15em 0 .2em;font-size:17px;line-height:1.45}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card .row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+blockquote{margin:.6em 0;padding:.4em .9em;border-left:3px solid var(--line);color:var(--ink);font-size:14px;background:var(--chip);border-radius:0 6px 6px 0}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:.2em}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.files a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.files b{display:block;color:var(--accent)}
+dl.props{display:grid;grid-template-columns:minmax(7em,max-content) 1fr;gap:6px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+dl.props dt{color:var(--muted);font-size:13px}
+dl.props dd{margin:0;min-width:0;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:520px){dl.props{grid-template-columns:1fr}dl.props dt{margin-top:6px}}
+</style>
+<script type="application/ld+json">{"@context": {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "owl": "http://www.w3.org/2002/07/owl#", "xsd": "http://www.w3.org/2001/XMLSchema#", "skos": "http://www.w3.org/2004/02/skos/core#", "dcterms": "http://purl.org/dc/terms/", "dcat": "http://www.w3.org/ns/dcat#", "void": "http://rdfs.org/ns/void#", "schema": "https://schema.org/", "freq": "http://purl.org/cld/freq/", "wd": "http://www.wikidata.org/entity/", "airl": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#"}, "@graph": [{"@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset", "@type": ["dcat:Dataset", "void:Dataset"], "dcterms:title": [{"@value": "AIルール台帳 — 公募・コンテストの生成AIの定め", "@language": "ja"}, {"@value": "AI Rules Ledger — generative-AI rules of Japanese open calls", "@language": "en"}], "dcterms:description": [{"@value": "日本の公募・コンテスト・賞の要項にある生成AIの定めを、要項の原文・出典URL・確認日つきで8つの区分に整理したデータ。主催者と賞は Wikidata につなぎ、毎月確かめ直して定めの変化も記録する。", "@language": "ja"}, {"@value": "What the rules of Japanese open calls, contests and awards say about generative AI, sorted into eight levels, with a verbatim quote, source URL and check date for each. Organizers and awards are linked to Wikidata; the ledger is re-checked monthly and policy changes are recorded.", "@language": "en"}], "dcat:keyword": [{"@value": "生成AI", "@language": "ja"}, {"@value": "公募", "@language": "ja"}, {"@value": "コンテスト", "@language": "ja"}, {"@value": "応募要項", "@language": "ja"}, {"@value": "generative AI", "@language": "en"}, {"@value": "open call", "@language": "en"}, {"@value": "contest rules", "@language": "en"}], "dcterms:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"}, "dcterms:creator": {"@value": "AIルール台帳 編集", "@language": "ja"}, "dcterms:issued": {"@value": "2026-12-09", "@type": "xsd:date"}, "dcterms:modified": {"@value": "2026-12-09", "@type": "xsd:date"}, "dcat:version": {"@value": "0.1"}, "dcterms:accrualPeriodicity": {"@id": "http://purl.org/cld/freq/monthly"}, "dcterms:language": {"@id": "http://id.loc.gov/vocabulary/iso639-1/ja"}, "dcterms:conformsTo": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab"}, "dcat:landingPage": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/"}, "void:vocabulary": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab"}, "void:entities": {"@value": "24", "@type": "xsd:integer"}, "dcat:distribution": [{"@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl"}, {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.jsonld"}, {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.csv"}], "void:dataDump": {"@id": "https://hidetohiranuma.github.io/ai-rules-lod/data/calls.ttl"}}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">AI RULES LEDGER ・ 公募の生成AIの定め ・ Linked Open Data</p>
+<h1>その公募、AIを使っていいの？</h1>
+<p class="lead"><b>AIルール台帳</b>は、日本の公募・コンテスト・賞の要項にある「生成AIの定め」を、<b>要項の原文・出典URL・確認日</b>つきで8つの区分に整理したオープンデータです。主催者と賞は Wikidata につなぎ、毎月確かめ直して、定めが変わったらその変化も記録します。</p>
+<p class="meta">v0.1・24件・最終更新 2026-12-09・ライセンス CC BY 4.0</p>
+
+<h2>いま記録している 24 件の内訳</h2>
+<div class="bar" role="img" aria-label="区分ごとの件数"><span style="background:#b42318;flex:3" title="L0 全面禁止：3件">3</span><span style="background:#c4320a;flex:6" title="L1 生成物の使用禁止：6件">6</span><span style="background:#b54708;flex:2" title="L2 補助のみ可：2件">2</span><span style="background:#8a6a00;flex:1" title="L3 主要部分は不可：1件">1</span><span style="background:#2e7d4f;flex:3" title="L4 申告すれば可：3件">3</span><span style="background:#1f6fb2;flex:2" title="L5 制限なし：2件">2</span><span style="background:#6941c6;flex:1" title="L6 AIが条件：1件">1</span><span style="background:#667085;flex:6" title="LN 定めなし：6件">6</span></div>
+<p class="meta">何らかの制限がある 12 件、使ってよい（申告・条件つきを含む）6 件、定めなし 6 件。定めなしのうち 2 件は「本人が創作」「本人が入力」を求める文だけがあり、AIの扱いは読む人の解釈にゆだねられています。</p>
+
+<h2>一覧</h2>
+<div class="filters" id="chips" aria-label="区分で絞りこむ"></div>
+<div class="filters">
+<input type="search" id="q" placeholder="名前・主催者・原文で探す" aria-label="検索">
+<select id="field" aria-label="分野"><option value="">すべての分野</option><option value="novel">小説</option><option value="script">脚本</option><option value="shortverse">俳句・川柳・短歌・標語</option><option value="illustration">イラスト・キャラクター</option><option value="logo">ロゴ・マーク</option><option value="poster">ポスター・広告</option><option value="design">デザイン</option><option value="picturebook">絵本</option><option value="video">映像</option><option value="data">データ</option><option value="business">事業・ピッチ</option></select>
+<label class="meta"><input type="checkbox" id="open" checked> 締切が過ぎたものを隠す</label>
+<span class="meta" id="count"></span>
+</div>
+<div class="list" id="list"></div>
+<noscript><p>一覧の表示には JavaScript を使います。データは <a href="data/calls.csv">CSV</a> でも読めます。</p></noscript>
+
+<h2>8つの区分</h2>
+<div class="legend"><div><span class="badge" style="background:#b42318">L0 全面禁止</span><br>生成AIの使用を、作品のどの部分でも認めない。<br><span class="meta">3件</span></div><div><span class="badge" style="background:#c4320a">L1 生成物の使用禁止</span><br>AIが出力した文章・画像などを作品に使うことを認めない。出力を使わない利用（アイデア出しなど）の扱いは定めていない。<br><span class="meta">6件</span></div><div><span class="badge" style="background:#b54708">L2 補助のみ可</span><br>アイデア出しや構成の相談など、創作の補助としてだけ使ってよい。<br><span class="meta">2件</span></div><div><span class="badge" style="background:#8a6a00">L3 主要部分は不可</span><br>生成物を作品の主要な構成要素にすることを認めない。<br><span class="meta">1件</span></div><div><span class="badge" style="background:#2e7d4f">L4 申告すれば可</span><br>使ってよいが、タグや略歴欄などで使い方を申告する。<br><span class="meta">3件</span></div><div><span class="badge" style="background:#1f6fb2">L5 制限なし</span><br>生成AIの使用に制限がないと明記している。<br><span class="meta">2件</span></div><div><span class="badge" style="background:#6941c6">L6 AIが条件</span><br>生成AIを使った作品だけが対象。<br><span class="meta">1件</span></div><div><span class="badge" style="background:#667085">LN 定めなし</span><br>要項に生成AIについての定めがない。<br><span class="meta">6件</span></div></div>
+<p class="meta">区分は <a href="vocab/">SKOS の概念体系</a>（<code>airl:AIPolicyScheme</code>）として公開しています。迷う書き方の要項は、引用した原文で判断できるように残しています。「本人の創作」を求める文は、AIの区分とは別の項目（<code>airl:personalCreationClause</code>）に記録しています（3件）。</p>
+
+<h2>データを使う</h2>
+<div class="files">
+<a href="data/calls.ttl"><b>Turtle</b>data/calls.ttl</a>
+<a href="data/calls.jsonld"><b>JSON-LD</b>data/calls.jsonld</a>
+<a href="data/calls.csv"><b>CSV（Excel 可）</b>data/calls.csv</a>
+<a href="vocab/airl.ttl"><b>語彙</b>vocab/airl.ttl（RDFS・SKOS）</a>
+<a href="sparql/examples.rq"><b>SPARQL の例</b>sparql/examples.rq</a>
+<a href="org/"><b>主催者</b>Wikidata とのつながり</a>
+</div>
+<p>1件ごとに IRI（例：<code>https://hidetohiranuma.github.io/ai-rules-lod/call/c001</code>）を持ち、そのページには JSON-LD が入っています。主催者は <code>owl:sameAs</code> で、賞・行事・所在地は <code>dcterms:isPartOf</code>・<code>schema:about</code>・<code>schema:location</code> で Wikidata につないでいます。</p>
+
+<h2>更新のしかた</h2>
+<p>台帳の原本は <code>src/calls.csv</code>（表計算ソフトで直せます）。毎月、各公募の出典を読み直して確認日を新しくし、区分が変わったら <code>src/history.csv</code> に1行足して <code>python3 build.py</code> を実行します。変化は <code>airl:PolicyChange</code> として公開され、「去年は禁止だった賞が、今年は申告制になった」といった流れを問えるようになります。</p>
+
+<script id="data" type="application/json">[{"id": "c001", "name": "伊藤園 お～いお茶新俳句大賞 第38回", "org": "伊藤園", "deadline": "2027-02-28", "level": "LN", "scope": "", "fields": ["shortverse"], "summary": "生成AIについての定めはない。本人の創作と、本人による記入・入力を求めている。", "quote": "", "personal": true, "url": "https://itoen-shinhaiku.jp/requirements/", "source": "https://itoen-shinhaiku.jp/requirements/", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c002", "name": "StellaJean 第4回コンテスト「贈り物・ギフト」（小説・シナリオ）", "org": "BookLive（StellaJean）", "deadline": "2027-01-31", "level": "L4", "scope": "すべて", "fields": ["novel", "script"], "summary": "生成AIを使った場合は、応募規約に従って利用状況に応じた所定のタグを付ける。", "quote": "応募作品の作成にあたり生成AIその他これに類する技術を利用した場合には、応募規約に従い、利用状況に応じた所定のタグを設定してください", "personal": false, "url": "https://stellajean.jp/novels/contests/10", "source": "https://koubo.jp/contest/419860", "stype": "掲載サイト", "checked": "2026-12-09"}, {"id": "c003", "name": "Caita 2026年12月 月例賞", "org": "カイタ株式会社（Caita）", "deadline": "2026-12-31", "level": "LN", "scope": "", "fields": ["novel"], "summary": "賞の要項とガイドラインに生成AIについての定めはない（サイト自身がAIの執筆支援機能を提供している）。", "quote": "", "personal": false, "url": "https://caita.ai/award/2026-december-monthly", "source": "https://caita.ai/award/2026-december-monthly", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c004", "name": "Caita 冬の季節賞「雪の思い出」", "org": "カイタ株式会社（Caita）", "deadline": "2027-02-28", "level": "LN", "scope": "", "fields": ["novel"], "summary": "賞の要項とガイドラインに生成AIについての定めはない。月例賞に応募した作品でも応募できる。", "quote": "", "personal": false, "url": "https://caita.ai/award/2026-winter-december", "source": "https://caita.ai/award/2026-winter-december", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c005", "name": "LODチャレンジ2026", "org": "LODチャレンジ実行委員会", "deadline": "2027-01-05", "level": "LN", "scope": "", "fields": ["data"], "summary": "応募要項に生成AIについての定めはない（2025年の受賞作には、生成AIを使ってデータを作った作品もある）。", "quote": "", "personal": false, "url": "https://2026.lodc.jp/entry.html", "source": "https://2026.lodc.jp/entry.html", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c006", "name": "川柳かふぇ「贈りもの川柳」", "org": "ブルックス", "deadline": "2027-02-28", "level": "LN", "scope": "", "fields": ["shortverse"], "summary": "生成AIについての定めはない。投稿者本人のオリジナルで未発表の作品に限る。", "quote": "", "personal": true, "url": "https://www.brooks.co.jp/senryucafe/contest/view/259", "source": "https://www.brooks.co.jp/senryucafe/contest/view/259", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c007", "name": "登龍モヴ 2027（シードステージのピッチ）", "org": "コクヨ（MOV）", "deadline": "2027-01-26", "level": "LN", "scope": "", "fields": ["business"], "summary": "募集要項に生成AIについての定めはない。", "quote": "", "personal": false, "url": "https://www.shibuyamov.com/news/toryumov-entry-2027.html", "source": "https://www.shibuyamov.com/news/toryumov-entry-2027.html", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c008", "name": "2027年度「情報通信の安心安全な利用のための標語」", "org": "情報通信における安心安全推進協議会", "deadline": "2027-02-28", "level": "L0", "scope": "文章", "fields": ["shortverse"], "summary": "AIやツールを使って作った標語は応募できない。", "quote": "AIやツールを利用して作成した標語は応募できません", "personal": false, "url": "https://www.fmmc.or.jp/hyogo/oubo_kojin.html", "source": "https://www.fmmc.or.jp/hyogo/detail.html", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c009", "name": "ドーミー公式キャラクター募集", "org": "共立メンテナンス", "deadline": "2027-01-12", "level": "L0", "scope": "すべて", "fields": ["illustration"], "summary": "画像生成AIもテキスト生成AIも、使って作った作品は応募できない（完全禁止）。", "quote": "画像生成AIやテキスト生成AI等の技術を使用して作成された作品でのご応募は不可（完全禁止）といたします。", "personal": true, "url": "https://dormy-ac.com/news/detail_611/", "source": "https://dormy-ac.com/news/detail_611/", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c010", "name": "近世日本の教育遺産群 ロゴマークコンテスト", "org": "教育遺産世界遺産登録推進協議会", "deadline": "2027-01-31", "level": "L1", "scope": "画像", "fields": ["logo"], "summary": "画像生成AIは使えない。", "quote": "未発表でオリジナルのものに限ります（画像生成ＡＩ使用不可）。", "personal": false, "url": "https://www.city.mito.lg.jp/page/134937.html", "source": "https://koubo.jp/contest/391383", "stype": "掲載サイト", "checked": "2026-12-09"}, {"id": "c011", "name": "クレヨンハウス創立50周年記念 絵本大賞", "org": "クレヨンハウス", "deadline": "2027-03-31", "level": "L0", "scope": "すべて", "fields": ["picturebook"], "summary": "文にも絵にも、生成AIはどんな形でも使えない。", "quote": "文と絵の制作に、生成AIのいかなる使用も不可。", "personal": false, "url": "https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/", "source": "https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c012", "name": "「白銀の城」イラストコンテスト", "org": "ELEMENTA GAMES／pixiv", "deadline": "2027-01-31", "level": "L1", "scope": "すべて", "fields": ["illustration"], "summary": "AIが自動生成した画像や文章を、一部でも使った作品は選考の対象外。", "quote": "AIによって自動生成された画像およびテキストを全部もしくは一部に用いた作品。", "personal": false, "url": "https://koubo.jp/contest/419399", "source": "https://koubo.jp/contest/419399", "stype": "掲載サイト", "checked": "2026-12-09"}, {"id": "c013", "name": "木下大サーカス 2027 ポスターデザインコンテスト", "org": "木下サーカス", "deadline": "2027-05-31", "level": "L3", "scope": "画像", "fields": ["poster"], "summary": "生成AIで作った画像・イラストを作品の主要な部分には使えない。最終的な可否と範囲は、受付の前に主催者が改めて示す。", "quote": "生成AIによって生成された画像・イラスト等を作品の主要な構成要素として使用することは認めません", "personal": false, "url": "https://kinoshita-circus.co.jp/htmls/news/news-poster-2027.htm", "source": "https://kinoshita-circus.co.jp/htmls/news/news-poster-2027.htm", "stype": "主催者の公式ページ", "checked": "2026-12-08"}, {"id": "c014", "name": "第133回 文學界新人賞", "org": "文藝春秋", "deadline": "2027-09-30", "level": "L4", "scope": "文章", "fields": ["novel"], "summary": "執筆にAIを使った場合は、どう使ったかを略歴の欄に書く。著作権の侵害にあたる使い方は禁止。", "quote": "執筆にAIを利用した場合には、いかなる用途に用いたかを『略歴』欄に明記すること。", "personal": false, "url": "https://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm", "source": "https://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm", "stype": "主催者の公式ページ", "checked": "2026-12-08"}, {"id": "c015", "name": "第75回 朝日広告賞〈一般公募〉", "org": "朝日新聞社", "deadline": "2027-03-01", "level": "L5", "scope": "すべて", "fields": ["poster"], "summary": "生成AIなどのツールの使用に制限や報告の義務はない（ツールの利用規約と第三者の権利は守る）。", "quote": "制限はありません。使用するツールの利用規約を遵守し、第三者の権利や肖像権、その他一切の権利を侵害しないようご注意ください。", "personal": false, "url": "https://www.asahi-aaa.com/", "source": "https://www.asahi-aaa.com/faq.html", "stype": "主催者の公式ページ", "checked": "2026-12-09"}, {"id": "c016", "name": "第63回神宮式年遷宮 マーク・標語・キャラクター募集", "org": "神社本庁 伊勢神宮式年遷宮広報事業推進本部", "deadline": "2027-02-28", "level": "L1", "scope": "すべて", "fields": ["logo", "shortverse", "illustration"], "summary": "生成AIが出力した作品は応募できない。応募のときに「生成AIにより出力されたものではありません」に印を付ける。", "quote": "生成AIにより出力された作品は応募できません", "personal": false, "url": "https://sengu63.info/", "source": "https://sengu63.info/", "stype": "主催者の公式ページ", "checked": "2026-12-04"}, {"id": "c017", "name": "神奈川県弁護士会 公式マスコットキャラクター募集", "org": "神奈川県弁護士会", "deadline": "2027-01-17", "level": "L1", "scope": "すべて", "fields": ["illustration"], "summary": "生成AIなどを使って作った作品は応募できない。", "quote": "生成AI等を使用して作成された作品は応募できません", "personal": false, "url": "https://www.kanaben.or.jp/aform/post-93.html", "source": "https://www.kanaben.or.jp/aform/post-93.html", "stype": "主催者の公式ページ", "checked": "2026-12-03"}, {"id": "c018", "name": "ISESAKI MEISEN DESIGN AWARD 2026（伊勢崎銘仙デザインアワード）", "org": "伊勢崎市観光物産協会", "deadline": "2026-12-31", "level": "L2", "scope": "すべて", "fields": ["design"], "summary": "アイデア出しなど、創作の過程の一部で生成AIを使うことは認める。", "quote": "アイデア出し等の創作プロセスの一部における生成AIの利用は認めます", "personal": false, "url": "https://isesakimeisen-award.com/", "source": "https://isesakimeisen-award.com/", "stype": "主催者の公式ページ", "checked": "2026-11-27"}, {"id": "c019", "name": "第1回 CHRISTIANアートコンテスト 2026", "org": "クリスチャン4コマはがきプロジェクト", "deadline": "2027-01-31", "level": "L5", "scope": "すべて", "fields": ["illustration"], "summary": "生成AIを使った作品も応募できる。", "quote": "生成AIを活用した作品も応募可能", "personal": false, "url": "https://christian-art-contest-2026.sjd65zzvwg.chatgpt.site/", "source": "https://kobonabi.com/christianartcontest-1st-2026-2027/", "stype": "掲載サイト", "checked": "2026-11-28"}, {"id": "c020", "name": "カクヨムコンテスト12【短編】", "org": "KADOKAWA（カクヨム）", "deadline": "2027-02-01", "level": "L4", "scope": "文章", "fields": ["novel"], "summary": "AIを使った作品も応募できる。使い方に応じて3種類のタグのどれかを付ける。", "quote": "「AI本文利用」「AI本文一部利用」「AI補助利用」", "personal": false, "url": "https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail", "source": "https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail", "stype": "主催者の公式ページ", "checked": "2026-11-30"}, {"id": "c021", "name": "第19回 大分アジア彫刻展 ポスターデザイン募集", "org": "大分県", "deadline": "2027-01-07", "level": "L1", "scope": "画像", "fields": ["poster"], "summary": "生成AIで作った画像・イラスト・デザインなどを、一部でも使った作品は応募できない。採用後でも取り消しの定めがある。", "quote": "画像生成 AI 等の生成 AI を用いて作成した画像、イラスト、デザイン等を作品の全部又は一部に使用した作品は応募できません。", "personal": false, "url": "https://www.pref.oita.jp/soshiki/10310/19thposter.html", "source": "https://www.pref.oita.jp/soshiki/10310/19thposter.html", "stype": "主催者の公式ページ", "checked": "2026-12-01"}, {"id": "c022", "name": "Flick AI Film Festival", "org": "Flick", "deadline": "2027-01-15", "level": "L6", "scope": "映像", "fields": ["video"], "summary": "生成・アニメーション・編集・音・VFX のどれかで、AIが実質的な役割を果たしている映像が対象。", "quote": "", "personal": false, "url": "https://flick.art/festival", "source": "https://flick.art/festival", "stype": "主催者の公式ページ", "checked": "2026-11-30"}, {"id": "c023", "name": "ショートオーディオドラマ脚本コンテスト", "org": "日本放送作家協会・オトバンク", "deadline": "2027-01-13", "level": "L2", "scope": "文章", "fields": ["script"], "summary": "AIはアイデアの壁打ちや構成の相談までにとどめ、出力をそのまま作品にしない。", "quote": "AI の使用は、いわゆるアイデアの壁打ち（整理や構成の補助）や、プロットの構造相談までに留めましょう", "personal": false, "url": "https://otobank.co.jp/audiodrama2026", "source": "https://otobank.co.jp/audiodrama2026", "stype": "主催者の公式ページ", "checked": "2026-11-30"}, {"id": "c024", "name": "はじめての個展 #1 ── 光（Xibit360）", "org": "Xibit360", "deadline": "2027-01-31", "level": "L1", "scope": "すべて", "fields": ["illustration"], "summary": "AIで生成した作品は応募できない。写真・3D・デジタルの加工を道具として使うのはよい。", "quote": "AI で生成した作品は応募できません。制作の道具としての写真・3D・デジタルの加工は問題ありません。", "personal": false, "url": "https://koubo.jp/contest/417022", "source": "https://koubo.jp/contest/417022", "stype": "掲載サイト", "checked": "2026-12-09"}]</script>
+<script>
+(function(){
+var L={"L0": {"label": "全面禁止", "color": "#b42318"}, "L1": {"label": "生成物の使用禁止", "color": "#c4320a"}, "L2": {"label": "補助のみ可", "color": "#b54708"}, "L3": {"label": "主要部分は不可", "color": "#8a6a00"}, "L4": {"label": "申告すれば可", "color": "#2e7d4f"}, "L5": {"label": "制限なし", "color": "#1f6fb2"}, "L6": {"label": "AIが条件", "color": "#6941c6"}, "LN": {"label": "定めなし", "color": "#667085"}};
+var F={"novel": "小説", "script": "脚本", "shortverse": "俳句・川柳・短歌・標語", "illustration": "イラスト・キャラクター", "logo": "ロゴ・マーク", "poster": "ポスター・広告", "design": "デザイン", "picturebook": "絵本", "video": "映像", "data": "データ", "business": "事業・ピッチ"};
+var rows=JSON.parse(document.getElementById('data').textContent);
+var on={};Object.keys(L).forEach(function(k){on[k]=true;});
+var chips=document.getElementById('chips');
+Object.keys(L).forEach(function(k){
+  var n=rows.filter(function(r){return r.level===k;}).length; if(!n) return;
+  var b=document.createElement('button');b.className='chip';b.type='button';
+  b.textContent=k+' '+L[k].label+'（'+n+'）';b.setAttribute('aria-pressed','true');b.style.background=L[k].color;
+  b.onclick=function(){on[k]=!on[k];b.setAttribute('aria-pressed',on[k]?'true':'false');b.style.background=on[k]?L[k].color:'';draw();};
+  chips.appendChild(b);
+});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function draw(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var f=document.getElementById('field').value;
+  var open=document.getElementById('open').checked;var t=today();
+  var out=rows.filter(function(r){
+    if(!on[r.level]) return false;
+    if(f && r.fields.indexOf(f)<0) return false;
+    if(open && r.deadline && r.deadline<t) return false;
+    if(q && (r.name+r.org+r.quote+r.summary).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  }).sort(function(a,b){return (a.deadline||'9999')<(b.deadline||'9999')?-1:1;});
+  document.getElementById('count').textContent=out.length+'件';
+  document.getElementById('list').innerHTML=out.map(function(r){
+    var lv=L[r.level];
+    return '<article class="card" style="--lv:'+lv.color+'">'+
+      '<span class="badge" style="background:'+lv.color+'">'+r.level+' '+esc(lv.label)+'</span>'+
+      (r.scope?' <span class="meta">対象：'+esc(r.scope)+'</span>':'')+
+      (r.personal?' <span class="meta">・本人の創作の定めあり</span>':'')+
+      '<h3><a href="call/'+r.id+'/">'+esc(r.name)+'</a></h3>'+
+      '<div class="row"><span>'+esc(r.org)+'</span><span>締切 '+(r.deadline||'未定')+'</span><span>'+r.fields.map(function(x){return esc(F[x]);}).join('・')+'</span></div>'+
+      '<p>'+esc(r.summary)+'</p>'+
+      (r.quote?'<blockquote>「'+esc(r.quote)+'」<cite><a href="'+esc(r.source)+'">出典</a>（'+esc(r.stype)+'、'+r.checked+' 確認）</cite></blockquote>':
+        '<p class="meta"><a href="'+esc(r.source)+'">出典</a>（'+esc(r.stype)+'、'+r.checked+' 確認）</p>')+
+      '</article>';
+  }).join('')||'<p class="meta">当てはまる公募はありません。</p>';
+}
+['q','field','open'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+draw();
+})();
+</script>
+
+<footer>
+<p>AIルール台帳 v0.1（2026-12-09 更新）・<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。引用した要項の文は、各主催者の要項からの短い引用です。応募の前には、かならず各公募の公式の要項を確かめてください。</p>
+<p><a href="">一覧</a> ・ <a href="vocab/">語彙</a> ・ <a href="org/">主催者</a> ・ <a href="data/calls.ttl">Turtle</a> ・ <a href="data/calls.jsonld">JSON-LD</a> ・ <a href="data/calls.csv">CSV</a> ・ <a href="sparql/examples.rq">SPARQL の例</a></p>
+</footer>
+</div>
+</body>
+</html>

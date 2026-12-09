@@ -1,0 +1,465 @@
+# AIルール台帳の語彙 v0.1
+# https://hidetohiranuma.github.io/ai-rules-lod/vocab
+# License: CC BY 4.0
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix schema: <https://schema.org/> .
+@prefix freq: <http://purl.org/cld/freq/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix airl: <https://hidetohiranuma.github.io/ai-rules-lod/vocab#> .
+
+<https://hidetohiranuma.github.io/ai-rules-lod/vocab>
+    a owl:Ontology ;
+    dcterms:title "AIルール台帳の語彙"@ja ;
+    dcterms:title "AI Rules Ledger vocabulary"@en ;
+    dcterms:description "公募・コンテストの要項にある生成AIの定めを記録するためのクラス・プロパティと、区分の概念体系。"@ja ;
+    dcterms:description "Classes, properties and concept schemes for recording what the rules of open calls and contests say about generative AI."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:issued "2026-12-09"^^xsd:date ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    owl:versionInfo "0.1" .
+
+airl:OpenCall
+    a owl:Class ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "公募"@ja ;
+    rdfs:label "Open call"@en ;
+    rdfs:comment "作品やアイデアを募る1回分の公募・コンテスト・賞。"@ja ;
+    rdfs:comment "One edition of a call for entries, contest or award."@en ;
+    rdfs:subClassOf schema:Event .
+
+airl:PolicyChange
+    a owl:Class ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "定めの変化"@ja ;
+    rdfs:label "Policy change"@en ;
+    rdfs:comment "ある公募の生成AIの区分が、確認し直したときに変わったことの記録。"@ja ;
+    rdfs:comment "A record that the AI-policy level of a call changed between two checks."@en .
+
+airl:aiPolicy
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "生成AIの区分"@ja ;
+    rdfs:label "AI policy level"@en ;
+    rdfs:comment "要項にある生成AIの定めを、8つの区分のどれにあたるかで示す。"@ja ;
+    rdfs:comment "The level that the call's rules on generative AI fall into."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range skos:Concept .
+
+airl:aiScope
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "定めの対象"@ja ;
+    rdfs:label "AI policy scope"@en ;
+    rdfs:comment "定めがかかるもの（文章・画像・映像・音・すべて）。"@ja ;
+    rdfs:comment "What the rule covers (text, images, video, audio, all)."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range skos:Concept .
+
+airl:field
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "分野"@ja ;
+    rdfs:label "Field"@en ;
+    rdfs:comment "公募の分野。"@ja ;
+    rdfs:comment "The field of the call."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range skos:Concept .
+
+airl:policySummary
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "定めの要約"@ja ;
+    rdfs:label "Policy summary"@en ;
+    rdfs:comment "生成AIの定めを、記録した人が短くまとめた文。"@ja ;
+    rdfs:comment "A short summary of the AI rule written by the editor."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range rdf:langString .
+
+airl:policyQuote
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "要項の原文"@ja ;
+    rdfs:label "Policy quote"@en ;
+    rdfs:comment "要項から生成AIの定めをそのまま短く引用した文。"@ja ;
+    rdfs:comment "A short verbatim quotation of the AI rule from the call's rules."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range rdf:langString .
+
+airl:personalCreationClause
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "本人の創作の定め"@ja ;
+    rdfs:label "Personal-creation clause"@en ;
+    rdfs:comment "本人が創作した作品であること、本人が記入・入力することなどを求める文があるか。"@ja ;
+    rdfs:comment "Whether the rules require the work to be the entrant's own creation or to be entered by the entrant."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range xsd:boolean .
+
+airl:personalCreationQuote
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "本人の創作の原文"@ja ;
+    rdfs:label "Personal-creation quote"@en ;
+    rdfs:comment "本人の創作などを求める文の引用。"@ja ;
+    rdfs:comment "A verbatim quotation of the personal-creation clause."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range rdf:langString .
+
+airl:entryDeadline
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "締切"@ja ;
+    rdfs:label "Entry deadline"@en ;
+    rdfs:comment "応募の締切日（日本時間。ほかの時間帯のときは注記に書く）。"@ja ;
+    rdfs:comment "The last day for entries (JST unless noted)."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:endDate .
+
+airl:sourceType
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "出典の種類"@ja ;
+    rdfs:label "Source type"@en ;
+    rdfs:comment "要項を読んだ場所の種類（公式ページか、掲載サイトか）。"@ja ;
+    rdfs:comment "Where the rules were read (official page or listing site)."@en ;
+    rdfs:domain airl:OpenCall ;
+    rdfs:range skos:Concept .
+
+airl:checkedOn
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "確認日"@ja ;
+    rdfs:label "Checked on"@en ;
+    rdfs:comment "記録した人が出典で定めを確かめた日。"@ja ;
+    rdfs:comment "The day the editor checked the rule at the source."@en ;
+    rdfs:range xsd:date .
+
+airl:call
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "対象の公募"@ja ;
+    rdfs:label "Call"@en ;
+    rdfs:comment "定めの変化が起きた公募。"@ja ;
+    rdfs:comment "The call whose policy changed."@en ;
+    rdfs:domain airl:PolicyChange ;
+    rdfs:range airl:OpenCall .
+
+airl:fromPolicy
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "前の区分"@ja ;
+    rdfs:label "From policy"@en ;
+    rdfs:comment "変わる前の区分。"@ja ;
+    rdfs:comment "The level before the change."@en ;
+    rdfs:domain airl:PolicyChange ;
+    rdfs:range skos:Concept .
+
+airl:toPolicy
+    a owl:ObjectProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "後の区分"@ja ;
+    rdfs:label "To policy"@en ;
+    rdfs:comment "変わった後の区分。"@ja ;
+    rdfs:comment "The level after the change."@en ;
+    rdfs:domain airl:PolicyChange ;
+    rdfs:range skos:Concept .
+
+airl:changedOn
+    a owl:DatatypeProperty ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    rdfs:label "変化を確かめた日"@ja ;
+    rdfs:label "Changed on"@en ;
+    rdfs:comment "変化を確かめた日。"@ja ;
+    rdfs:comment "The day the change was found."@en ;
+    rdfs:domain airl:PolicyChange ;
+    rdfs:range xsd:date .
+
+airl:AIPolicyScheme
+    a skos:ConceptScheme ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    skos:prefLabel "生成AIの区分"@ja ;
+    skos:prefLabel "AI policy levels"@en ;
+    skos:definition "要項の生成AIの定めを、全面禁止からAIが条件までの7段階と「定めなし」の8つに分ける。"@ja ;
+    skos:definition "Seven levels from 'banned' to 'AI required', plus 'not stated'."@en ;
+    skos:hasTopConcept airl:L0 ;
+    skos:hasTopConcept airl:L1 ;
+    skos:hasTopConcept airl:L2 ;
+    skos:hasTopConcept airl:L3 ;
+    skos:hasTopConcept airl:L4 ;
+    skos:hasTopConcept airl:L5 ;
+    skos:hasTopConcept airl:L6 ;
+    skos:hasTopConcept airl:LN .
+
+airl:L0
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L0" ;
+    skos:prefLabel "全面禁止"@ja ;
+    skos:prefLabel "Banned"@en ;
+    skos:altLabel "Banned"@en ;
+    skos:definition "生成AIの使用を、作品のどの部分でも認めない。"@ja ;
+    skos:definition "Generative AI may not be used for any part of the work."@en ;
+    schema:position "0"^^xsd:integer ;
+    skos:related airl:L1 .
+
+airl:L1
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L1" ;
+    skos:prefLabel "生成物の使用禁止"@ja ;
+    skos:prefLabel "AI output banned"@en ;
+    skos:altLabel "OutputBanned"@en ;
+    skos:definition "AIが出力した文章・画像などを作品に使うことを認めない。出力を使わない利用（アイデア出しなど）の扱いは定めていない。"@ja ;
+    skos:definition "AI-generated text, images, etc. may not be used in the work; uses that leave no output in the work are not addressed."@en ;
+    schema:position "1"^^xsd:integer ;
+    skos:related airl:L2 .
+
+airl:L2
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L2" ;
+    skos:prefLabel "補助のみ可"@ja ;
+    skos:prefLabel "Assistive use only"@en ;
+    skos:altLabel "AssistOnly"@en ;
+    skos:definition "アイデア出しや構成の相談など、創作の補助としてだけ使ってよい。"@ja ;
+    skos:definition "AI may be used only to assist the creative process (ideas, structure), not to produce the work."@en ;
+    schema:position "2"^^xsd:integer ;
+    skos:related airl:L3 .
+
+airl:L3
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L3" ;
+    skos:prefLabel "主要部分は不可"@ja ;
+    skos:prefLabel "Not as a main component"@en ;
+    skos:altLabel "NotMainPart"@en ;
+    skos:definition "生成物を作品の主要な構成要素にすることを認めない。"@ja ;
+    skos:definition "AI output may not be a main component of the work."@en ;
+    schema:position "3"^^xsd:integer ;
+    skos:related airl:L4 .
+
+airl:L4
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L4" ;
+    skos:prefLabel "申告すれば可"@ja ;
+    skos:prefLabel "Allowed with disclosure"@en ;
+    skos:altLabel "AllowedWithDisclosure"@en ;
+    skos:definition "使ってよいが、タグや略歴欄などで使い方を申告する。"@ja ;
+    skos:definition "AI may be used if the use is declared (tags, author notes, etc.)."@en ;
+    schema:position "4"^^xsd:integer ;
+    skos:related airl:L5 .
+
+airl:L5
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L5" ;
+    skos:prefLabel "制限なし"@ja ;
+    skos:prefLabel "Allowed"@en ;
+    skos:altLabel "Allowed"@en ;
+    skos:definition "生成AIの使用に制限がないと明記している。"@ja ;
+    skos:definition "The rules state that there is no restriction on the use of generative AI."@en ;
+    schema:position "5"^^xsd:integer ;
+    skos:related airl:L6 .
+
+airl:L6
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "L6" ;
+    skos:prefLabel "AIが条件"@ja ;
+    skos:prefLabel "AI required"@en ;
+    skos:altLabel "Required"@en ;
+    skos:definition "生成AIを使った作品だけが対象。"@ja ;
+    skos:definition "Only works made with generative AI are eligible."@en ;
+    schema:position "6"^^xsd:integer .
+
+airl:LN
+    a skos:Concept ;
+    skos:inScheme airl:AIPolicyScheme ;
+    skos:notation "LN" ;
+    skos:prefLabel "定めなし"@ja ;
+    skos:prefLabel "Not stated"@en ;
+    skos:altLabel "NotStated"@en ;
+    skos:definition "要項に生成AIについての定めがない。"@ja ;
+    skos:definition "The rules say nothing about generative AI."@en .
+
+airl:ScopeScheme
+    a skos:ConceptScheme ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    skos:prefLabel "定めの対象"@ja ;
+    skos:prefLabel "Policy scope"@en ;
+    skos:definition "定めがかかるもの。"@ja ;
+    skos:definition "What a rule covers."@en ;
+    skos:hasTopConcept airl:scope-text ;
+    skos:hasTopConcept airl:scope-image ;
+    skos:hasTopConcept airl:scope-video ;
+    skos:hasTopConcept airl:scope-audio ;
+    skos:hasTopConcept airl:scope-all .
+
+airl:scope-text
+    a skos:Concept ;
+    skos:inScheme airl:ScopeScheme ;
+    skos:notation "text" ;
+    skos:prefLabel "文章"@ja ;
+    skos:prefLabel "Text"@en .
+
+airl:scope-image
+    a skos:Concept ;
+    skos:inScheme airl:ScopeScheme ;
+    skos:notation "image" ;
+    skos:prefLabel "画像"@ja ;
+    skos:prefLabel "Images"@en .
+
+airl:scope-video
+    a skos:Concept ;
+    skos:inScheme airl:ScopeScheme ;
+    skos:notation "video" ;
+    skos:prefLabel "映像"@ja ;
+    skos:prefLabel "Video"@en .
+
+airl:scope-audio
+    a skos:Concept ;
+    skos:inScheme airl:ScopeScheme ;
+    skos:notation "audio" ;
+    skos:prefLabel "音"@ja ;
+    skos:prefLabel "Audio"@en .
+
+airl:scope-all
+    a skos:Concept ;
+    skos:inScheme airl:ScopeScheme ;
+    skos:notation "all" ;
+    skos:prefLabel "すべて"@ja ;
+    skos:prefLabel "All media"@en .
+
+airl:FieldScheme
+    a skos:ConceptScheme ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    skos:prefLabel "分野"@ja ;
+    skos:prefLabel "Fields"@en ;
+    skos:definition "公募の分野。"@ja ;
+    skos:definition "Fields of open calls."@en ;
+    skos:hasTopConcept airl:field-novel ;
+    skos:hasTopConcept airl:field-script ;
+    skos:hasTopConcept airl:field-shortverse ;
+    skos:hasTopConcept airl:field-illustration ;
+    skos:hasTopConcept airl:field-logo ;
+    skos:hasTopConcept airl:field-poster ;
+    skos:hasTopConcept airl:field-design ;
+    skos:hasTopConcept airl:field-picturebook ;
+    skos:hasTopConcept airl:field-video ;
+    skos:hasTopConcept airl:field-data ;
+    skos:hasTopConcept airl:field-business .
+
+airl:field-novel
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "novel" ;
+    skos:prefLabel "小説"@ja ;
+    skos:prefLabel "Fiction"@en .
+
+airl:field-script
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "script" ;
+    skos:prefLabel "脚本"@ja ;
+    skos:prefLabel "Scripts"@en .
+
+airl:field-shortverse
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "shortverse" ;
+    skos:prefLabel "俳句・川柳・短歌・標語"@ja ;
+    skos:prefLabel "Short verse and slogans"@en .
+
+airl:field-illustration
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "illustration" ;
+    skos:prefLabel "イラスト・キャラクター"@ja ;
+    skos:prefLabel "Illustration and characters"@en .
+
+airl:field-logo
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "logo" ;
+    skos:prefLabel "ロゴ・マーク"@ja ;
+    skos:prefLabel "Logos and marks"@en .
+
+airl:field-poster
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "poster" ;
+    skos:prefLabel "ポスター・広告"@ja ;
+    skos:prefLabel "Posters and advertising"@en .
+
+airl:field-design
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "design" ;
+    skos:prefLabel "デザイン"@ja ;
+    skos:prefLabel "Design"@en .
+
+airl:field-picturebook
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "picturebook" ;
+    skos:prefLabel "絵本"@ja ;
+    skos:prefLabel "Picture books"@en .
+
+airl:field-video
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "video" ;
+    skos:prefLabel "映像"@ja ;
+    skos:prefLabel "Video"@en .
+
+airl:field-data
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "data" ;
+    skos:prefLabel "データ"@ja ;
+    skos:prefLabel "Data"@en .
+
+airl:field-business
+    a skos:Concept ;
+    skos:inScheme airl:FieldScheme ;
+    skos:notation "business" ;
+    skos:prefLabel "事業・ピッチ"@ja ;
+    skos:prefLabel "Business and pitches"@en .
+
+airl:SourceTypeScheme
+    a skos:ConceptScheme ;
+    rdfs:isDefinedBy <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
+    skos:prefLabel "出典の種類"@ja ;
+    skos:prefLabel "Source types"@en ;
+    skos:definition "要項を読んだ場所の種類。"@ja ;
+    skos:definition "Where the rules were read."@en ;
+    skos:hasTopConcept airl:source-official ;
+    skos:hasTopConcept airl:source-listing .
+
+airl:source-official
+    a skos:Concept ;
+    skos:inScheme airl:SourceTypeScheme ;
+    skos:notation "official" ;
+    skos:prefLabel "主催者の公式ページ"@ja ;
+    skos:prefLabel "Organizer's official page"@en ;
+    skos:definition "主催者が出している要項・ページを直接読んだ。"@ja ;
+    skos:definition "Read directly on the organizer's own page."@en .
+
+airl:source-listing
+    a skos:Concept ;
+    skos:inScheme airl:SourceTypeScheme ;
+    skos:notation "listing" ;
+    skos:prefLabel "掲載サイト"@ja ;
+    skos:prefLabel "Listing site"@en ;
+    skos:definition "要項を写して載せている公募の掲載サイトで読んだ。"@ja ;
+    skos:definition "Read on a contest listing site that reproduces the rules."@en .
