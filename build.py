@@ -21,9 +21,9 @@ ROOT = pathlib.Path(__file__).resolve().parent
 BASE = os.environ.get("AIRL_BASE", "https://hidetohiranuma.github.io/ai-rules-lod/")
 if not BASE.endswith("/"):
     BASE += "/"
-VERSION = "0.1"
+VERSION = "0.1.1"
 ISSUED = "2026-12-09"
-MODIFIED = os.environ.get("AIRL_MODIFIED", ISSUED)
+MODIFIED = os.environ.get("AIRL_MODIFIED", "2026-12-14")
 CREATOR = os.environ.get("AIRL_CREATOR", "AIルール台帳 編集")
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 

@@ -82,11 +82,11 @@
     "@type": "xsd:date"
    },
    "dcterms:modified": {
-    "@value": "2026-12-09",
+    "@value": "2026-12-14",
     "@type": "xsd:date"
    },
    "dcat:version": {
-    "@value": "0.1"
+    "@value": "0.1.1"
    },
    "dcterms:accrualPeriodicity": {
     "@id": "http://purl.org/cld/freq/monthly"
@@ -201,10 +201,17 @@
     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#field-shortverse"
    },
    "airl:aiPolicy": {
-    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN"
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#L0"
+   },
+   "airl:aiScope": {
+    "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#scope-text"
    },
    "airl:policySummary": {
-    "@value": "生成AIについての定めはない。本人の創作と、本人による記入・入力を求めている。",
+    "@value": "生成AIを使用した創作は応募資格上の本人創作と認められない。本人が創作した未発表の句を本人が入力する。",
+    "@language": "ja"
+   },
+   "airl:policyQuote": {
+    "@value": "生成AIを使用した創作は本人創作と認めません。",
     "@language": "ja"
    },
    "airl:personalCreationClause": {
@@ -212,21 +219,25 @@
     "@type": "xsd:boolean"
    },
    "airl:personalCreationQuote": {
-    "@value": "応募作品は本人が創作した未発表のものに限ります。必ずご本人がご記入・ご入力ください。",
+    "@value": "応募作品は本人が創作した未発表のものに限ります。必ずご本人がご入力ください。",
     "@language": "ja"
    },
    "dcterms:source": {
-    "@id": "https://itoen-shinhaiku.jp/requirements/"
+    "@id": "https://user.shinhaiku.com/#/terms"
    },
    "airl:sourceType": {
     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/vocab#source-official"
    },
    "airl:checkedOn": {
-    "@value": "2026-12-09",
+    "@value": "2026-12-14",
     "@type": "xsd:date"
    },
    "dcterms:isPartOf": {
     "@id": "http://www.wikidata.org/entity/Q97206184"
+   },
+   "rdfs:comment": {
+    "@value": "公式募集要項の概要ページにはAIの記載がないが、応募フォームの公式応募規定に創作への生成AI使用について定めがある。助言や資料検索一般の扱いはこの条項では具体化されていない。",
+    "@language": "ja"
    },
    "void:inDataset": {
     "@id": "https://hidetohiranuma.github.io/ai-rules-lod/#dataset"

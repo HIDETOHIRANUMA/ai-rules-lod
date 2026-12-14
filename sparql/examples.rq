@@ -54,5 +54,5 @@ SELECT ?name ?changedOn ?from ?to WHERE {
 # ---- 例6：確認から90日を過ぎた記録（確かめ直しの順番を決める）
 SELECT ?name ?checked WHERE {
   ?call a airl:OpenCall ; schema:name ?name ; airl:checkedOn ?checked .
-  FILTER(?checked < "2026-09-10"^^xsd:date)
+  FILTER(?checked < "2026-09-15"^^xsd:date)
 } ORDER BY ?checked

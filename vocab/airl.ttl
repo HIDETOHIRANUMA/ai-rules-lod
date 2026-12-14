@@ -1,4 +1,4 @@
-# AIルール台帳の語彙 v0.1
+# AIルール台帳の語彙 v0.1.1
 # https://hidetohiranuma.github.io/ai-rules-lod/vocab
 # License: CC BY 4.0
 
@@ -23,8 +23,8 @@
     dcterms:description "Classes, properties and concept schemes for recording what the rules of open calls and contests say about generative AI."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:issued "2026-12-09"^^xsd:date ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
-    owl:versionInfo "0.1" .
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    owl:versionInfo "0.1.1" .
 
 airl:OpenCall
     a owl:Class ;

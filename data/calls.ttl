@@ -1,4 +1,4 @@
-# AIルール台帳 v0.1（2026-12-09）
+# AIルール台帳 v0.1.1（2026-12-14）
 # https://hidetohiranuma.github.io/ai-rules-lod/
 # License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 # このファイルは build.py が src/calls.csv から作ります。直すときは src/ を直してください。
@@ -33,8 +33,8 @@
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator "AIルール台帳 編集"@ja ;
     dcterms:issued "2026-12-09"^^xsd:date ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
-    dcat:version "0.1" ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    dcat:version "0.1.1" ;
     dcterms:accrualPeriodicity freq:monthly ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ja> ;
     dcterms:conformsTo <https://hidetohiranuma.github.io/ai-rules-lod/vocab> ;
@@ -77,14 +77,17 @@
     schema:url <https://itoen-shinhaiku.jp/requirements/> ;
     airl:entryDeadline "2027-02-28"^^xsd:date ;
     airl:field airl:field-shortverse ;
-    airl:aiPolicy airl:LN ;
-    airl:policySummary "生成AIについての定めはない。本人の創作と、本人による記入・入力を求めている。"@ja ;
+    airl:aiPolicy airl:L0 ;
+    airl:aiScope airl:scope-text ;
+    airl:policySummary "生成AIを使用した創作は応募資格上の本人創作と認められない。本人が創作した未発表の句を本人が入力する。"@ja ;
+    airl:policyQuote "生成AIを使用した創作は本人創作と認めません。"@ja ;
     airl:personalCreationClause "true"^^xsd:boolean ;
-    airl:personalCreationQuote "応募作品は本人が創作した未発表のものに限ります。必ずご本人がご記入・ご入力ください。"@ja ;
-    dcterms:source <https://itoen-shinhaiku.jp/requirements/> ;
+    airl:personalCreationQuote "応募作品は本人が創作した未発表のものに限ります。必ずご本人がご入力ください。"@ja ;
+    dcterms:source <https://user.shinhaiku.com/#/terms> ;
     airl:sourceType airl:source-official ;
-    airl:checkedOn "2026-12-09"^^xsd:date ;
+    airl:checkedOn "2026-12-14"^^xsd:date ;
     dcterms:isPartOf wd:Q97206184 ;
+    rdfs:comment "公式募集要項の概要ページにはAIの記載がないが、応募フォームの公式応募規定に創作への生成AI使用について定めがある。助言や資料検索一般の扱いはこの条項では具体化されていない。"@ja ;
     void:inDataset <https://hidetohiranuma.github.io/ai-rules-lod/#dataset> .
 
 <https://hidetohiranuma.github.io/ai-rules-lod/call/c002>
